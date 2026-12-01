@@ -1,0 +1,693 @@
+{% extends 'hr_base.html' %}
+
+{% block title %}HR Dashboard - Overview{% endblock %}
+
+{% block extra_css %}
+<style>
+    /* PAGE HEADER */
+    .dashboard-header-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 24px;
+        flex-wrap: wrap;
+        gap: 16px;
+    }
+
+    .dashboard-header-title {
+        font-size: 24px;
+        font-weight: 800;
+        color: #0f172a;
+        letter-spacing: -0.02em;
+    }
+
+    .dashboard-header-sub {
+        font-size: 13px;
+        color: #64748b;
+        margin-top: 2px;
+    }
+
+    /* 1. KPI CARDS GRID */
+    .kpi-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 18px;
+        margin-bottom: 24px;
+    }
+
+    .kpi-card {
+        background: #ffffff;
+        border: 1px solid var(--border-color);
+        border-radius: var(--radius-lg);
+        padding: 20px 22px;
+        text-decoration: none;
+        color: inherit;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+        transition: all 0.2s ease;
+    }
+
+    .kpi-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 16px -4px rgba(15, 23, 42, 0.08);
+        border-color: #cbd5e1;
+    }
+
+    .kpi-info-label {
+        font-size: 12px;
+        font-weight: 600;
+        color: #64748b;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        margin-bottom: 6px;
+    }
+
+    .kpi-info-value {
+        font-size: 28px;
+        font-weight: 800;
+        color: #0f172a;
+        line-height: 1;
+    }
+
+    .kpi-icon-pill {
+        width: 48px;
+        height: 48px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .kpi-blue { background: #eff6ff; color: #2563eb; }
+    .kpi-amber { background: #fffbeb; color: #f59e0b; }
+    .kpi-green { background: #ecfdf5; color: #10b981; }
+    .kpi-red { background: #fef2f2; color: #ef4444; }
+
+    /* TWO COLUMN MIDDLE SECTION */
+    .dashboard-two-col {
+        display: grid;
+        grid-template-columns: 1.6fr 1fr;
+        gap: 24px;
+        margin-bottom: 24px;
+    }
+
+    /* SECTION TITLE */
+    .section-card-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 18px;
+        padding-bottom: 12px;
+        border-bottom: 1px solid #f1f5f9;
+    }
+
+    .section-card-title {
+        font-size: 16px;
+        font-weight: 700;
+        color: #0f172a;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    /* 2. LEAVE STATISTICS BREAKDOWN */
+    .stat-bars-wrapper {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    .stat-row {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+    }
+
+    .stat-row-top {
+        display: flex;
+        justify-content: space-between;
+        font-size: 13px;
+        font-weight: 600;
+        color: #334155;
+    }
+
+    .progress-track {
+        height: 10px;
+        background: #f1f5f9;
+        border-radius: 6px;
+        overflow: hidden;
+    }
+
+    .progress-fill {
+        height: 100%;
+        border-radius: 6px;
+        transition: width 0.6s ease;
+    }
+
+    .fill-amber { background: #f59e0b; }
+    .fill-green { background: #10b981; }
+    .fill-red { background: #ef4444; }
+
+    /* 3. QUICK ACTIONS */
+    .quick-actions-row {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+        margin-top: 18px;
+        padding-top: 18px;
+        border-top: 1px solid #f1f5f9;
+    }
+
+    .quick-action-btn {
+        background: #f8fafc;
+        border: 1px solid var(--border-color);
+        border-radius: 9px;
+        padding: 12px;
+        text-decoration: none;
+        color: #1e293b;
+        font-size: 12.5px;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        transition: all 0.2s;
+    }
+
+    .quick-action-btn:hover {
+        background: #eff6ff;
+        border-color: #bfdbfe;
+        color: #2563eb;
+    }
+
+    /* 4. HOLIDAY MINI CALENDAR / LIST */
+    .holiday-mini-list {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        max-height: 280px;
+        overflow-y: auto;
+    }
+
+    .holiday-item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 10px 12px;
+        background: #f8fafc;
+        border: 1px solid #f1f5f9;
+        border-radius: 8px;
+        font-size: 12.5px;
+        cursor: pointer;
+        transition: all 0.2s;
+    }
+
+    .holiday-item:hover {
+        background: #ffffff;
+        border-color: #cbd5e1;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.04);
+    }
+
+    .holiday-date-badge {
+        font-weight: 700;
+        color: #2563eb;
+        background: #eff6ff;
+        padding: 3px 8px;
+        border-radius: 6px;
+        font-size: 11px;
+    }
+
+    /* 5. EMPLOYEE OVERVIEW TABLE */
+    .table-responsive {
+        width: 100%;
+        overflow-x: auto;
+    }
+
+    .custom-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 13px;
+        text-align: left;
+    }
+
+    .custom-table th {
+        background: #f8fafc;
+        color: #64748b;
+        font-weight: 600;
+        padding: 12px 14px;
+        border-bottom: 1px solid var(--border-color);
+        white-space: nowrap;
+    }
+
+    .custom-table td {
+        padding: 12px 14px;
+        border-bottom: 1px solid #f1f5f9;
+        color: #1e293b;
+        vertical-align: middle;
+    }
+
+    .custom-table tr:hover td {
+        background: #f8fafc;
+    }
+
+    .emp-row-link {
+        font-weight: 700;
+        color: #2563eb;
+        text-decoration: none;
+    }
+
+    .emp-row-link:hover {
+        text-decoration: underline;
+    }
+
+    .filter-bar-row {
+        display: flex;
+        gap: 12px;
+        margin-bottom: 16px;
+        flex-wrap: wrap;
+    }
+
+    .filter-input {
+        padding: 8px 12px;
+        border: 1px solid var(--border-color);
+        border-radius: 7px;
+        font-size: 12.5px;
+        outline: none;
+        background: #ffffff;
+    }
+
+    .filter-input:focus {
+        border-color: #2563eb;
+    }
+
+    /* 6. PENDING LEAVE REQUESTS */
+    .pending-leave-card-item {
+        border: 1px solid var(--border-color);
+        border-radius: var(--radius-md);
+        padding: 16px 18px;
+        margin-bottom: 12px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 14px;
+        background: #ffffff;
+        transition: all 0.2s;
+    }
+
+    .pending-leave-card-item:hover {
+        border-color: #cbd5e1;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+    }
+
+    .leave-details-left {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+    }
+
+    .leave-emp-name {
+        font-size: 14px;
+        font-weight: 700;
+        color: #0f172a;
+    }
+
+    .leave-submeta {
+        font-size: 12px;
+        color: #64748b;
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+
+    .leave-reason-text {
+        font-size: 12px;
+        color: #475569;
+        margin-top: 4px;
+        background: #f8fafc;
+        padding: 6px 10px;
+        border-radius: 6px;
+    }
+
+    .leave-actions-btns {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .btn-approve {
+        background: #10b981;
+        color: #ffffff;
+        padding: 8px 16px;
+        border-radius: 6px;
+        font-size: 12.5px;
+        font-weight: 600;
+        border: none;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        transition: background 0.2s;
+    }
+
+    .btn-approve:hover { background: #059669; }
+
+    .btn-reject {
+        background: #ffffff;
+        color: #ef4444;
+        border: 1px solid #fca5a5;
+        padding: 7px 15px;
+        border-radius: 6px;
+        font-size: 12.5px;
+        font-weight: 600;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        transition: all 0.2s;
+    }
+
+    .btn-reject:hover { background: #fef2f2; border-color: #ef4444; }
+
+    @media (max-width: 1200px) {
+        .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+        .dashboard-two-col { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 600px) {
+        .kpi-grid { grid-template-columns: 1fr; }
+        .quick-actions-row { grid-template-columns: 1fr; }
+        .pending-leave-card-item { flex-direction: column; align-items: flex-start; }
+    }
+</style>
+{% endblock %}
+
+{% block hr_content %}
+
+<!-- DASHBOARD TOP HEADER -->
+<div class="dashboard-header-row">
+    <div>
+        <h1 class="dashboard-header-title">HR Management Dashboard</h1>
+        <p class="dashboard-header-sub">Welcome back! Here is an overview of employees, leave approvals, and organization metrics.</p>
+    </div>
+    <div>
+        <a href="{% url 'hr_add_employee' %}" class="btn btn-primary">
+            <i data-lucide="user-plus" style="width: 16px; height: 16px;"></i>
+            <span>Add Employee</span>
+        </a>
+    </div>
+</div>
+
+<!-- 1. KPI CARDS (CLICKABLE TO RELEVANT SECTIONS) -->
+<div class="kpi-grid">
+    <a href="{% url 'hr_employees' %}" class="kpi-card" title="View all employees">
+        <div>
+            <div class="kpi-info-label">Total Employees</div>
+            <div class="kpi-info-value">{{ total_employees }}</div>
+        </div>
+        <div class="kpi-icon-pill kpi-blue">
+            <i data-lucide="users" style="width: 24px; height: 24px;"></i>
+        </div>
+    </a>
+
+    <a href="{% url 'hr_leaves' %}?status=Pending" class="kpi-card" title="View pending requests">
+        <div>
+            <div class="kpi-info-label">Pending Leaves</div>
+            <div class="kpi-info-value" style="color: #f59e0b;">{{ pending_leaves }}</div>
+        </div>
+        <div class="kpi-icon-pill kpi-amber">
+            <i data-lucide="clock" style="width: 24px; height: 24px;"></i>
+        </div>
+    </a>
+
+    <a href="{% url 'hr_leaves' %}?status=Approved" class="kpi-card" title="View approved leaves">
+        <div>
+            <div class="kpi-info-label">Approved Leaves</div>
+            <div class="kpi-info-value" style="color: #10b981;">{{ approved_leaves }}</div>
+        </div>
+        <div class="kpi-icon-pill kpi-green">
+            <i data-lucide="check-circle-2" style="width: 24px; height: 24px;"></i>
+        </div>
+    </a>
+
+    <a href="{% url 'hr_leaves' %}?status=Rejected" class="kpi-card" title="View rejected leaves">
+        <div>
+            <div class="kpi-info-label">Rejected Leaves</div>
+            <div class="kpi-info-value" style="color: #ef4444;">{{ rejected_leaves }}</div>
+        </div>
+        <div class="kpi-icon-pill kpi-red">
+            <i data-lucide="x-circle" style="width: 24px; height: 24px;"></i>
+        </div>
+    </a>
+</div>
+
+<!-- MIDDLE SECTION: LEAVE STATISTICS & QUICK ACTIONS | HOLIDAY CALENDAR -->
+<div class="dashboard-two-col">
+
+    <!-- LEFT: LEAVE STATS BREAKDOWN & QUICK ACTIONS -->
+    <div class="card-box" style="margin-bottom: 0;">
+        <div class="section-card-header">
+            <div class="section-card-title">
+                <i data-lucide="pie-chart" style="width: 18px; height: 18px; color: var(--accent-blue);"></i>
+                <span>Leave Statistics Overview</span>
+            </div>
+            <span style="font-size: 12px; color: #64748b;">Total: <strong>{{ total_leave_requests }}</strong> requests</span>
+        </div>
+
+        <!-- Real Database Stat Breakdown -->
+        <div class="stat-bars-wrapper">
+            <div class="stat-row">
+                <div class="stat-row-top">
+                    <span>Pending Review</span>
+                    <span>{{ pending_leaves }} ({{ pending_pct }}%)</span>
+                </div>
+                <div class="progress-track">
+                    <div class="progress-fill fill-amber" style="width: {{ pending_pct }}%;"></div>
+                </div>
+            </div>
+
+            <div class="stat-row">
+                <div class="stat-row-top">
+                    <span>Approved Requests</span>
+                    <span>{{ approved_leaves }} ({{ approved_pct }}%)</span>
+                </div>
+                <div class="progress-track">
+                    <div class="progress-fill fill-green" style="width: {{ approved_pct }}%;"></div>
+                </div>
+            </div>
+
+            <div class="stat-row">
+                <div class="stat-row-top">
+                    <span>Rejected Requests</span>
+                    <span>{{ rejected_leaves }} ({{ rejected_pct }}%)</span>
+                </div>
+                <div class="progress-track">
+                    <div class="progress-fill fill-red" style="width: {{ rejected_pct }}%;"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. QUICK ACTIONS -->
+        <div class="quick-actions-row">
+            <a href="{% url 'hr_add_employee' %}" class="quick-action-btn">
+                <i data-lucide="user-plus" style="width: 16px; height: 16px; color: var(--accent-blue);"></i>
+                <span>Add Employee</span>
+            </a>
+            <a href="{% url 'hr_leaves' %}" class="quick-action-btn">
+                <i data-lucide="calendar-check" style="width: 16px; height: 16px; color: #10b981;"></i>
+                <span>Manage Leaves</span>
+            </a>
+            <a href="{% url 'hr_reports' %}" class="quick-action-btn">
+                <i data-lucide="file-spreadsheet" style="width: 16px; height: 16px; color: #8b5cf6;"></i>
+                <span>Generate Report</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- RIGHT: 4. HOLIDAY CALENDAR -->
+    <div class="card-box" style="margin-bottom: 0;">
+        <div class="section-card-header">
+            <div class="section-card-title">
+                <i data-lucide="calendar" style="width: 18px; height: 18px; color: var(--accent-blue);"></i>
+                <span>Company Holidays</span>
+            </div>
+            <a href="{% url 'hr_holidays' %}" style="font-size: 12px; color: var(--accent-blue); text-decoration: none; font-weight: 600;">
+                Full Calendar →
+            </a>
+        </div>
+
+        <div class="holiday-mini-list">
+            {% for h in holidays %}
+                <div class="holiday-item" onclick="alert('Holiday: {{ h.name }}\nDate: {{ h.date }} ({{ h.day }})\nType: {{ h.type }}')">
+                    <div>
+                        <div style="font-weight: 600; color: #0f172a;">{{ h.name }}</div>
+                        <div style="font-size: 11px; color: #64748b;">{{ h.day }} &bull; {{ h.type }}</div>
+                    </div>
+                    <span class="holiday-date-badge">{{ h.date }}</span>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+
+</div>
+
+<!-- 5. EMPLOYEE OVERVIEW TABLE WITH REAL SEARCH & FILTER -->
+<div class="card-box">
+    <div class="section-card-header">
+        <div class="section-card-title">
+            <i data-lucide="users" style="width: 18px; height: 18px; color: var(--accent-blue);"></i>
+            <span>Employee Overview</span>
+        </div>
+        <a href="{% url 'hr_employees' %}" class="btn btn-outline btn-sm">
+            View All Employees →
+        </a>
+    </div>
+
+    <!-- Filter Form -->
+    <form method="GET" action="{% url 'hr_dashboard' %}" class="filter-bar-row">
+        <input type="text" name="emp_search" placeholder="Search by name, ID or role..." class="filter-input" style="flex: 1; min-width: 200px;" value="{{ emp_search }}">
+        
+        <select name="dept" class="filter-input" onchange="this.form.submit()">
+            <option value="">All Departments</option>
+            {% for d in departments %}
+                <option value="{{ d }}" {% if dept_filter == d %}selected{% endif %}>{{ d }}</option>
+            {% endfor %}
+        </select>
+
+        <button type="submit" class="btn btn-outline btn-sm">Search</button>
+        {% if emp_search or dept_filter %}
+            <a href="{% url 'hr_dashboard' %}" class="btn btn-outline btn-sm" style="color: #64748b;">Reset</a>
+        {% endif %}
+
+        <div style="margin-left: auto; font-size: 11px; color: #64748b; background: #f8fafc; border: 1px solid #e2e8f0; padding: 4px 10px; border-radius: 6px; display: inline-flex; align-items: center; gap: 5px;">
+            <i data-lucide="info" style="width: 13px; height: 13px; color: #2563eb;"></i>
+            <span>Leave format: <strong>Remaining / Total Allowance</strong></span>
+        </div>
+    </form>
+
+    <div class="table-responsive">
+        <table class="custom-table">
+            <thead>
+                <tr>
+                    <th>Employee ID</th>
+                    <th>Name</th>
+                    <th>Department</th>
+                    <th>Designation</th>
+                    <th>Work Mode</th>
+                    <th title="Remaining Casual Leaves / Total Allowance (12)">
+                        Casual Leave Remaining
+                        <span style="display: block; font-size: 10px; font-weight: normal; color: #94a3b8;">Remaining / Total Allowance</span>
+                    </th>
+                    <th title="Remaining Annual Leaves / Total Allowance (18)">
+                        Annual Leave Remaining
+                        <span style="display: block; font-size: 10px; font-weight: normal; color: #94a3b8;">Remaining / Total Allowance</span>
+                    </th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for emp in employees %}
+                    <tr>
+                        <td>
+                            <a href="{% url 'hr_employee_detail' emp.Employee_ID %}" class="emp-row-link">
+                                {{ emp.Employee_ID }}
+                            </a>
+                        </td>
+                        <td style="font-weight: 600;">
+                            <a href="{% url 'hr_employee_detail' emp.Employee_ID %}" style="color: inherit; text-decoration: none;">
+                                👤 {{ emp.Emp_name }}
+                            </a>
+                        </td>
+                        <td>{{ emp.Department }}</td>
+                        <td>{{ emp.Designation }}</td>
+                        <td><span class="status-pill pending">{{ emp.Work_Mode }}</span></td>
+                        <td>
+                            <span style="font-weight: 700; color: #2563eb;">{{ emp.Casual_Leave }}</span>
+                            <span style="color: #64748b; font-size: 12px;"> / 12</span>
+                        </td>
+                        <td>
+                            <span style="font-weight: 700; color: #10b981;">{{ emp.Annual_Leave }}</span>
+                            <span style="color: #64748b; font-size: 12px;"> / 18</span>
+                        </td>
+                        <td><span class="status-pill active">● {{ emp.Status }}</span></td>
+                        <td>
+                            <a href="{% url 'hr_employee_detail' emp.Employee_ID %}" class="btn btn-outline btn-sm" style="padding: 4px 8px; font-size: 11px;">
+                                View Profile
+                            </a>
+                        </td>
+                    </tr>
+                {% empty %}
+                    <tr>
+                        <td colspan="9" style="text-align: center; color: #64748b; padding: 24px;">
+                            No employees found matching the search criteria.
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- 6. PENDING LEAVE REQUESTS SECTION -->
+<div class="card-box">
+    <div class="section-card-header">
+        <div class="section-card-title">
+            <i data-lucide="clock" style="width: 18px; height: 18px; color: #f59e0b;"></i>
+            <span>Pending Leave Requests</span>
+        </div>
+        <span class="status-pill pending">{{ pending_leaves }} Pending</span>
+    </div>
+
+    {% if pending_requests %}
+        <div class="pending-requests-list">
+            {% for leave in pending_requests %}
+                <div class="pending-leave-card-item">
+                    <div class="leave-details-left">
+                        <div class="leave-emp-name">
+                            <a href="{% url 'hr_employee_detail' leave.employee.Employee_ID %}" style="color: inherit; text-decoration: none;">
+                                👤 {{ leave.employee.Emp_name }}
+                            </a>
+                            <span style="font-size: 12px; font-weight: normal; color: #64748b;">(ID: {{ leave.employee.Employee_ID }} &bull; {{ leave.employee.Department }})</span>
+                        </div>
+                        <div class="leave-submeta">
+                            <span><strong>Type:</strong> {{ leave.leave_type }}</span>
+                            <span><strong>Duration:</strong> {{ leave.start_date|date:"M d, Y" }} &rarr; {{ leave.end_date|date:"M d, Y" }}</span>
+                            <span><strong>Days:</strong> {{ leave.number_of_days }} Day{{ leave.number_of_days|pluralize }}</span>
+                        </div>
+                        <div class="leave-reason-text">
+                            <strong>Reason:</strong> {{ leave.reason }}
+                        </div>
+                    </div>
+
+                    <div class="leave-actions-btns">
+                        <!-- Approve Form -->
+                        <form method="POST" action="{% url 'update_leave_status' leave.id 'approve' %}" onsubmit="return confirm('Approve leave for {{ leave.employee.Emp_name }}?');">
+                            {% csrf_token %}
+                            <button type="submit" class="btn-approve">
+                                <i data-lucide="check" style="width: 14px; height: 14px;"></i> Approve
+                            </button>
+                        </form>
+
+                        <!-- Reject Form -->
+                        <form method="POST" action="{% url 'update_leave_status' leave.id 'reject' %}" onsubmit="return confirm('Reject leave for {{ leave.employee.Emp_name }}?');">
+                            {% csrf_token %}
+                            <button type="submit" class="btn-reject">
+                                <i data-lucide="x" style="width: 14px; height: 14px;"></i> Reject
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div style="text-align: center; padding: 30px; color: #64748b;">
+            <i data-lucide="check-circle" style="width: 32px; height: 32px; color: #10b981; margin-bottom: 8px;"></i>
+            <div style="font-weight: 600;">All caught up!</div>
+            <div style="font-size: 12px; color: #94a3b8;">There are no pending leave requests to review at this moment.</div>
+        </div>
+    {% endif %}
+</div>
+
+{% endblock %}

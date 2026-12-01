@@ -1,0 +1,372 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}TechNova Portal{% endblock %} | TechNova Solutions</title>
+    
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- Main Style -->
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    
+    <style>
+        /* ==========================================================================
+           Enterprise Toast Notification Container & Styling
+           ========================================================================== */
+        #technova-toast-container {
+            position: fixed;
+            top: 24px;
+            right: 24px;
+            z-index: 999999;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            pointer-events: none;
+            max-width: 400px;
+            width: calc(100vw - 32px);
+        }
+
+        .tn-toast {
+            pointer-events: auto;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 14px 18px;
+            background: #ffffff;
+            border-radius: 10px;
+            box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.15), 0 8px 10px -6px rgba(15, 23, 42, 0.1);
+            border-left: 4px solid #2563eb;
+            color: #0f172a;
+            font-size: 13.5px;
+            line-height: 1.45;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            transform: translateX(120%);
+            opacity: 0;
+        }
+
+        .tn-toast.show {
+            transform: translateX(0);
+            opacity: 1;
+        }
+
+        .tn-toast.hide {
+            transform: translateX(120%);
+            opacity: 0;
+        }
+
+        .tn-toast-success {
+            border-left-color: #10b981;
+        }
+        .tn-toast-success .tn-toast-icon {
+            color: #10b981;
+            background: #ecfdf5;
+        }
+
+        .tn-toast-error {
+            border-left-color: #ef4444;
+        }
+        .tn-toast-error .tn-toast-icon {
+            color: #ef4444;
+            background: #fef2f2;
+        }
+
+        .tn-toast-warning {
+            border-left-color: #f59e0b;
+        }
+        .tn-toast-warning .tn-toast-icon {
+            color: #f59e0b;
+            background: #fffbeb;
+        }
+
+        .tn-toast-info {
+            border-left-color: #2563eb;
+        }
+        .tn-toast-info .tn-toast-icon {
+            color: #2563eb;
+            background: #eff6ff;
+        }
+
+        .tn-toast-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            flex-shrink: 0;
+            font-size: 14px;
+        }
+
+        .tn-toast-body {
+            flex: 1;
+            padding-top: 3px;
+        }
+
+        .tn-toast-title {
+            font-weight: 700;
+            font-size: 13.5px;
+            margin-bottom: 2px;
+            color: #0f172a;
+        }
+
+        .tn-toast-message {
+            color: #475569;
+            font-size: 12.5px;
+        }
+
+        .tn-toast-close {
+            background: transparent;
+            border: none;
+            color: #94a3b8;
+            cursor: pointer;
+            padding: 4px;
+            margin-top: 1px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 4px;
+            transition: all 0.15s;
+        }
+
+        .tn-toast-close:hover {
+            color: #0f172a;
+            background: #f1f5f9;
+        }
+    </style>
+    
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header class="site-header">
+        <div class="container navbar">
+            <!-- Brand Logo -->
+            <a href="{% url 'home' %}" class="brand-logo">
+                <div class="brand-icon">
+                    <i data-lucide="cpu" style="width: 22px; height: 22px;"></i>
+                </div>
+                <span>Tech<span class="brand-highlight">Nova</span></span>
+            </a>
+
+            <!-- Nav Links -->
+            <nav>
+                <ul class="nav-links">
+                    <li>
+                        <a href="{% url 'home' %}" class="nav-link {% if request.resolver_match.url_name == 'home' %}active{% endif %}">
+                            <i data-lucide="home" style="width: 18px; height: 18px;"></i>
+                            <span>Home</span>
+                        </a>
+                    </li>
+                    {% if current_employee %}
+                    <li>
+                        <a href="{% url 'portal' current_employee.Employee_ID %}" class="nav-link {% if request.resolver_match.url_name == 'portal' %}active{% endif %}">
+                            <i data-lucide="layout-dashboard" style="width: 18px; height: 18px;"></i>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                    {% else %}
+                    <li>
+                        <a href="{% url 'employee_login' %}" class="nav-link {% if request.resolver_match.url_name == 'employee_login' %}active{% endif %}">
+                            <i data-lucide="layout-dashboard" style="width: 18px; height: 18px;"></i>
+                            <span>Employee Portal</span>
+                        </a>
+                    </li>
+                    {% endif %}
+                    <li>
+                        <a href="{% url 'policies' %}" class="nav-link {% if request.resolver_match.url_name == 'policies' %}active{% endif %}">
+                            <i data-lucide="book-open" style="width: 18px; height: 18px;"></i>
+                            <span>Policies</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{% url 'chat' %}" class="nav-link ai-assistant-btn {% if request.resolver_match.url_name == 'chat' %}active{% endif %}">
+                            <i data-lucide="sparkles" style="width: 18px; height: 18px;"></i>
+                            <span>AI Assistant</span>
+                        </a>
+                    </li>
+                    {% if current_employee %}
+                    <!-- 🔔 Notification Bell -->
+                    <li style="position:relative;">
+                        <a href="{% url 'employee_notifications' current_employee.Employee_ID %}"
+                           class="nav-link"
+                           title="Notifications"
+                           style="position:relative; padding-right: 6px;">
+                            <i data-lucide="bell" style="width: 18px; height: 18px;"></i>
+                            <span>Alerts</span>
+                            {% if unread_notif_count > 0 %}
+                            <span id="navNotifBadge" style="
+                                position:absolute; top:-4px; right:-2px;
+                                background:#ef4444; color:#fff;
+                                font-size:10px; font-weight:800;
+                                border-radius:999px; padding:1px 5px;
+                                min-width:17px; text-align:center;
+                                line-height:15px; border:2px solid #fff;">
+                                {{ unread_notif_count }}
+                            </span>
+                            {% endif %}
+                        </a>
+                    </li>
+                    <!-- 👤 My Profile -->
+                    <li>
+                        <a href="{% url 'employee_profile' current_employee.Employee_ID %}"
+                           class="nav-link {% if request.resolver_match.url_name == 'employee_profile' %}active{% endif %}"
+                           title="My Profile">
+                            <i data-lucide="user-circle" style="width: 18px; height: 18px;"></i>
+                            <span>Profile</span>
+                        </a>
+                    </li>
+                    <!-- 🚪 Logout -->
+                    <li>
+                        <a href="{% url 'logout' %}" class="nav-link" style="color: #ef4444;" title="Sign out of {{ current_employee.Emp_name }}">
+                            <i data-lucide="log-out" style="width: 18px; height: 18px;"></i>
+                            <span>Logout</span>
+                        </a>
+                    </li>
+                    {% endif %}
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Dynamic Content -->
+    <main class="main-wrapper">
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <div class="footer-logo">
+                        <div class="brand-icon" style="width: 28px; height: 28px; font-size: 0.9rem;">
+                            <i data-lucide="cpu" style="width: 16px; height: 16px;"></i>
+                        </div>
+                        <span>Tech<span class="brand-highlight">Nova</span> Systems</span>
+                    </div>
+                    <p class="footer-desc">
+                        Enterprise internal portal and AI knowledge assistant powered by high-accuracy RAG.
+                    </p>
+                </div>
+                <ul class="footer-links">
+                    <li><a href="{% url 'home' %}">Overview</a></li>
+                    <li><a href="{% url 'portal' %}">Employee Desk</a></li>
+                    <li><a href="{% url 'policies' %}">HR & Security Docs</a></li>
+                    <li><a href="{% url 'chat' %}">Ask Assistant</a></li>
+                </ul>
+            </div>
+            <div class="footer-bottom">
+                <span>&copy; {% now "Y" %} TechNova Systems Inc. Internal Portal.</span>
+                <span>Version 1.0 &bull; Secure Enterprise Environment</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Initialize Lucide Icons & Toast Notification Engine -->
+    <!-- Toast Notification Container -->
+    <div id="technova-toast-container"></div>
+
+    <!-- Django Messages Data Carrier for Toasts -->
+    <div id="technova-messages-data" style="display: none;">
+        {% if messages %}
+            {% for message in messages %}
+                <span class="tn-message-item" 
+                      data-tags="{{ message.tags }}" 
+                      data-message="{{ message|escapejs }}"></span>
+            {% endfor %}
+        {% endif %}
+    </div>
+
+    <script>
+        lucide.createIcons();
+
+        // Enterprise Toast Notification Utility
+        window.showToast = function(message, type = 'info', title = null) {
+            const container = document.getElementById('technova-toast-container');
+            if (!container) return;
+
+            const toast = document.createElement('div');
+            toast.className = `tn-toast tn-toast-${type}`;
+
+            let iconName = 'info';
+            let defaultTitle = 'Notification';
+            if (type === 'success') {
+                iconName = 'check-circle-2';
+                defaultTitle = 'Success';
+            } else if (type === 'error') {
+                iconName = 'alert-circle';
+                defaultTitle = 'Error';
+            } else if (type === 'warning') {
+                iconName = 'alert-triangle';
+                defaultTitle = 'Warning';
+            }
+
+            toast.innerHTML = `
+                <div class="tn-toast-icon">
+                    <i data-lucide="${iconName}" style="width: 18px; height: 18px;"></i>
+                </div>
+                <div class="tn-toast-body">
+                    <div class="tn-toast-title">${title || defaultTitle}</div>
+                    <div class="tn-toast-message">${message}</div>
+                </div>
+                <button type="button" class="tn-toast-close" title="Close">
+                    <i data-lucide="x" style="width: 14px; height: 14px;"></i>
+                </button>
+            `;
+
+            container.appendChild(toast);
+            lucide.createIcons({ root: toast });
+
+            // Animate in
+            requestAnimationFrame(() => {
+                toast.classList.add('show');
+            });
+
+            const closeToast = () => {
+                toast.classList.remove('show');
+                toast.classList.add('hide');
+                setTimeout(() => {
+                    toast.remove();
+                }, 300);
+            };
+
+            toast.querySelector('.tn-toast-close').addEventListener('click', closeToast);
+
+            // Auto dismiss after 4.5s
+            setTimeout(closeToast, 4500);
+        };
+
+        // Render Django flashed messages into toasts cleanly from DOM data attributes
+        document.addEventListener('DOMContentLoaded', function() {
+            const messageNodes = document.querySelectorAll('#technova-messages-data .tn-message-item');
+            messageNodes.forEach(node => {
+                const tags = (node.getAttribute('data-tags') || '').toLowerCase();
+                const text = node.getAttribute('data-message') || '';
+                if (!text) return;
+
+                if (tags.includes('error')) {
+                    showToast(text, 'error', 'Error');
+                } else if (tags.includes('success')) {
+                    showToast(text, 'success', 'Success');
+                } else if (tags.includes('warning')) {
+                    showToast(text, 'warning', 'Notice');
+                } else {
+                    showToast(text, 'info', 'Info');
+                }
+            });
+        });
+    </script>
+    
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

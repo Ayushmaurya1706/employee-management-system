@@ -1,0 +1,505 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}HR Portal{% endblock %} | TechNova Solutions</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        :root {
+            --sidebar-bg: #0f172a;
+            --sidebar-hover: #1e293b;
+            --sidebar-active: #2563eb;
+            --sidebar-text: #94a3b8;
+            --sidebar-text-active: #ffffff;
+            --topbar-bg: #ffffff;
+            --body-bg: #f8fafc;
+            --card-bg: #ffffff;
+            --text-primary: #0f172a;
+            --text-secondary: #64748b;
+            --border-color: #e2e8f0;
+            --accent-blue: #2563eb;
+            --accent-green: #10b981;
+            --accent-amber: #f59e0b;
+            --accent-red: #ef4444;
+            --radius-md: 10px;
+            --radius-lg: 14px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: var(--body-bg);
+            color: var(--text-primary);
+            line-height: 1.5;
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* SIDEBAR */
+        .hr-sidebar {
+            width: 260px;
+            background: var(--sidebar-bg);
+            color: var(--sidebar-text);
+            display: flex;
+            flex-direction: column;
+            position: fixed;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            z-index: 100;
+            border-right: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .sidebar-brand {
+            padding: 24px 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            text-decoration: none;
+        }
+
+        .brand-icon-box {
+            width: 38px;
+            height: 38px;
+            border-radius: 9px;
+            background: linear-gradient(135deg, #2563eb, #06b6d4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffffff;
+        }
+
+        .brand-name {
+            font-size: 18px;
+            font-weight: 800;
+            color: #ffffff;
+            letter-spacing: -0.02em;
+        }
+
+        .brand-tag {
+            font-size: 10px;
+            text-transform: uppercase;
+            background: rgba(37, 99, 235, 0.25);
+            color: #60a5fa;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 700;
+            margin-left: 6px;
+        }
+
+        .sidebar-nav {
+            flex: 1;
+            padding: 20px 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            overflow-y: auto;
+        }
+
+        .nav-header {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: #475569;
+            padding: 10px 10px 4px 10px;
+        }
+
+        .nav-link-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 14px;
+            border-radius: 8px;
+            color: var(--sidebar-text);
+            text-decoration: none;
+            font-size: 13.5px;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+
+        .nav-link-item:hover {
+            background: var(--sidebar-hover);
+            color: #ffffff;
+        }
+
+        .nav-link-item.active {
+            background: var(--sidebar-active);
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+        .sidebar-user {
+            padding: 16px 18px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: rgba(0, 0, 0, 0.2);
+        }
+
+        .user-avatar-circle {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: #2563eb;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 14px;
+            flex-shrink: 0;
+        }
+
+        .user-info {
+            flex: 1;
+            overflow: hidden;
+        }
+
+        .user-name {
+            font-size: 13px;
+            font-weight: 700;
+            color: #ffffff;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .user-role {
+            font-size: 11px;
+            color: #64748b;
+        }
+
+        /* MAIN CONTENT WRAPPER */
+        .hr-main-wrapper {
+            margin-left: 260px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+        }
+
+        /* TOPBAR */
+        .hr-topbar {
+            height: 68px;
+            background: var(--topbar-bg);
+            border-bottom: 1px solid var(--border-color);
+            padding: 0 30px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 90;
+        }
+
+        .topbar-search-form {
+            position: relative;
+            width: 360px;
+        }
+
+        .topbar-search-input {
+            width: 100%;
+            padding: 9px 14px 9px 38px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            background: #f8fafc;
+            font-size: 13px;
+            color: var(--text-primary);
+            outline: none;
+            transition: all 0.2s;
+        }
+
+        .topbar-search-input:focus {
+            background: #ffffff;
+            border-color: var(--accent-blue);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .topbar-search-icon {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #94a3b8;
+            pointer-events: none;
+        }
+
+        .topbar-actions {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .topbar-btn {
+            width: 38px;
+            height: 38px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            background: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-secondary);
+            cursor: pointer;
+            position: relative;
+            text-decoration: none;
+        }
+
+        .topbar-btn:hover {
+            color: var(--accent-blue);
+            border-color: #cbd5e1;
+        }
+
+        .badge-dot {
+            position: absolute;
+            top: 7px;
+            right: 7px;
+            width: 8px;
+            height: 8px;
+            background: var(--accent-red);
+            border-radius: 50%;
+            border: 2px solid #ffffff;
+        }
+
+        .topbar-profile {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: inherit;
+            padding: 4px 8px;
+            border-radius: 8px;
+            transition: background 0.2s;
+        }
+
+        .topbar-profile:hover {
+            background: #f1f5f9;
+        }
+
+        .topbar-avatar {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #2563eb, #06b6d4);
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        /* PAGE BODY */
+        .hr-page-content {
+            padding: 30px;
+            flex: 1;
+        }
+
+        /* COMMON BUTTONS & CARDS */
+        .card-box {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+            margin-bottom: 24px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 9px 16px;
+            border-radius: 7px;
+            font-size: 13px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+
+        .btn-primary {
+            background: var(--accent-blue);
+            color: #ffffff;
+        }
+
+        .btn-primary:hover {
+            background: #1d4ed8;
+            color: #ffffff;
+        }
+
+        .btn-outline {
+            background: #ffffff;
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+        }
+
+        .btn-outline:hover {
+            background: #f8fafc;
+            border-color: #cbd5e1;
+        }
+
+        .btn-sm {
+            padding: 6px 12px;
+            font-size: 12px;
+        }
+
+        .status-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 3px 9px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .status-pill.pending { background: #fef3c7; color: #b45309; }
+        .status-pill.approved { background: #ecfdf5; color: #047857; }
+        .status-pill.rejected { background: #fef2f2; color: #b91c1c; }
+        .status-pill.cancelled { background: #f1f5f9; color: #64748b; }
+        .status-pill.active { background: #ecfdf5; color: #047857; }
+
+        @media (max-width: 992px) {
+            .hr-sidebar { width: 72px; }
+            .brand-name, .brand-tag, .nav-header, .nav-link-item span, .user-info { display: none; }
+            .hr-sidebar .sidebar-brand { justify-content: center; padding: 18px 0; }
+            .hr-sidebar .nav-link-item { justify-content: center; padding: 12px 0; }
+            .hr-sidebar .sidebar-user { justify-content: center; padding: 14px 0; }
+            .hr-main-wrapper { margin-left: 72px; }
+        }
+    </style>
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+
+    <!-- LEFT SIDEBAR -->
+    <aside class="hr-sidebar">
+        <a href="{% url 'hr_dashboard' %}" class="sidebar-brand">
+            <div class="brand-icon-box">
+                <i data-lucide="cpu" style="width: 20px; height: 20px;"></i>
+            </div>
+            <div>
+                <span class="brand-name">TechNova</span>
+                <span class="brand-tag">HR</span>
+            </div>
+        </a>
+
+        <nav class="sidebar-nav">
+            <div class="nav-header">Main Menu</div>
+
+            <a href="{% url 'hr_dashboard' %}" class="nav-link-item {% if active_page == 'dashboard' %}active{% endif %}">
+                <i data-lucide="layout-dashboard" style="width: 18px; height: 18px;"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="{% url 'hr_employees' %}" class="nav-link-item {% if active_page == 'employees' %}active{% endif %}">
+                <i data-lucide="users" style="width: 18px; height: 18px;"></i>
+                <span>Employees</span>
+            </a>
+
+            <a href="{% url 'hr_leaves' %}" class="nav-link-item {% if active_page == 'leaves' %}active{% endif %}">
+                <i data-lucide="calendar-check" style="width: 18px; height: 18px;"></i>
+                <span>Leave Management</span>
+            </a>
+
+            <a href="{% url 'hr_holidays' %}" class="nav-link-item {% if active_page == 'holidays' %}active{% endif %}">
+                <i data-lucide="calendar" style="width: 18px; height: 18px;"></i>
+                <span>Holiday Calendar</span>
+            </a>
+
+            <a href="{% url 'hr_reports' %}" class="nav-link-item {% if active_page == 'reports' %}active{% endif %}">
+                <i data-lucide="bar-chart-3" style="width: 18px; height: 18px;"></i>
+                <span>Reports</span>
+            </a>
+
+            <a href="{% url 'hr_settings' %}" class="nav-link-item {% if active_page == 'settings' %}active{% endif %}">
+                <i data-lucide="settings" style="width: 18px; height: 18px;"></i>
+                <span>Settings</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-user">
+            <div class="user-avatar-circle">HR</div>
+            <div class="user-info">
+                <div class="user-name">{{ request.user.username|default:"HR Administrator" }}</div>
+                <div class="user-role">Super Admin</div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- MAIN PAGE WRAPPER -->
+    <div class="hr-main-wrapper">
+
+        <!-- TOP BAR -->
+        <header class="hr-topbar">
+            <form action="{% url 'hr_employees' %}" method="GET" class="topbar-search-form">
+                <i data-lucide="search" class="topbar-search-icon" style="width: 16px; height: 16px;"></i>
+                <input type="text" name="search" class="topbar-search-input" placeholder="Search employees, ID, department..." value="{{ request.GET.search }}">
+            </form>
+
+            <div class="topbar-actions">
+                <a href="{% url 'hr_leaves' %}" class="topbar-btn" title="Pending Leave Requests">
+                    <i data-lucide="bell" style="width: 18px; height: 18px;"></i>
+                    {% if pending_leaves and pending_leaves > 0 %}
+                        <span class="badge-dot"></span>
+                    {% endif %}
+                </a>
+
+                <div class="topbar-profile">
+                    <div class="topbar-avatar">HR</div>
+                    <div style="font-size: 13px; font-weight: 600;">
+                        {{ request.user.username|default:"HR Admin" }}
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- PAGE CONTENT -->
+        <main class="hr-page-content">
+            {% if messages %}
+                <div style="margin-bottom: 20px;">
+                    {% for message in messages %}
+                        <div style="padding: 12px 16px; border-radius: 8px; margin-bottom: 10px; font-size: 13.5px; font-weight: 500; display: flex; align-items: center; gap: 10px;
+                            {% if message.tags == 'success' %}
+                                background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0;
+                            {% elif message.tags == 'error' %}
+                                background: #fef2f2; color: #991b1b; border: 1px solid #fecaca;
+                            {% elif message.tags == 'warning' %}
+                                background: #fffbeb; color: #92400e; border: 1px solid #fde68a;
+                            {% else %}
+                                background: #eff6ff; color: #1e40af; border: 1px solid #bfdbfe;
+                            {% endif %}">
+                            <i data-lucide="{% if message.tags == 'success' %}check-circle-2{% elif message.tags == 'error' %}alert-circle{% else %}info{% endif %}" style="width: 18px; height: 18px; flex-shrink: 0;"></i>
+                            <span>{{ message }}</span>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+            {% block hr_content %}{% endblock %}
+        </main>
+    </div>
+
+    <script>
+        lucide.createIcons();
+    </script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

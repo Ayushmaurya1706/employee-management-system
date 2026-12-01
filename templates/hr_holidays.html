@@ -1,0 +1,35 @@
+{% extends 'hr_base.html' %}
+
+{% block title %}Holiday Calendar{% endblock %}
+
+{% block hr_content %}
+<div class="card-box">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; border-bottom: 1px solid #f1f5f9; padding-bottom: 16px;">
+        <div>
+            <h2 style="font-size: 20px; font-weight: 800; color: #0f172a;">TechNova Holiday Calendar 2026</h2>
+            <p style="font-size: 13px; color: #64748b;">Official corporate holiday schedule. Click any date or row to view details.</p>
+        </div>
+        <span class="status-pill active" style="font-size: 12px; padding: 6px 12px;">10 Scheduled Holidays</span>
+    </div>
+
+    <!-- Calendar Grid Cards -->
+    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px;">
+        {% for h in holidays %}
+            <div style="background: #ffffff; border: 1px solid var(--border-color); border-radius: 12px; padding: 18px; cursor: pointer; transition: all 0.2s;" 
+                 onmouseover="this.style.transform='translateY(-3px)'; this.style.boxShadow='0 8px 16px rgba(0,0,0,0.06)';"
+                 onmouseout="this.style.transform='none'; this.style.boxShadow='none';"
+                 onclick="alert('Holiday Details:\n\nName: {{ h.name }}\nDate: {{ h.date }}\nDay: {{ h.day }}\nCategory: {{ h.type }}\n\nObserved by all TechNova Solutions branches.')">
+                <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px;">
+                    <div style="width: 44px; height: 44px; border-radius: 10px; background: #eff6ff; color: var(--accent-blue); display: flex; flex-direction: column; align-items: center; justify-content: center; font-weight: 800;">
+                        <i data-lucide="calendar" style="width: 20px; height: 20px;"></i>
+                    </div>
+                    <span class="status-pill pending">{{ h.type }}</span>
+                </div>
+                <div style="font-size: 16px; font-weight: 700; color: #0f172a; margin-bottom: 4px;">{{ h.name }}</div>
+                <div style="font-size: 13px; color: var(--accent-blue); font-weight: 600;">📅 {{ h.date }} ({{ h.day }})</div>
+                <div style="font-size: 11px; color: #94a3b8; margin-top: 8px;">Click to view full policy info &rarr;</div>
+            </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,254 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Employee Sign In{% endblock %}
+
+{% block content %}
+<style>
+    .login-page-section {
+        min-height: calc(100vh - 180px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 40px 20px;
+        background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+        position: relative;
+    }
+
+    .login-container-card {
+        width: 100%;
+        max-width: 440px;
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 16px;
+        padding: 38px 36px;
+        box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 8px 10px -6px rgba(15, 23, 42, 0.04);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .login-container-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+        background: linear-gradient(90deg, #2563eb 0%, #06b6d4 100%);
+    }
+
+    .login-header-group {
+        text-align: center;
+        margin-bottom: 28px;
+    }
+
+    .login-brand-icon {
+        width: 48px;
+        height: 48px;
+        border-radius: 12px;
+        background: linear-gradient(135deg, #2563eb 0%, #3b82f6 100%);
+        color: #ffffff;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 12px;
+        box-shadow: 0 4px 10px rgba(37, 99, 235, 0.25);
+    }
+
+    .login-title {
+        font-size: 22px;
+        font-weight: 800;
+        color: #0f172a;
+        margin: 0;
+        letter-spacing: -0.02em;
+    }
+
+    .login-subtitle {
+        font-size: 13px;
+        color: #64748b;
+        margin: 6px 0 0;
+    }
+
+    .form-group-custom {
+        margin-bottom: 20px;
+    }
+
+    .form-label-custom {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 12px;
+        font-weight: 700;
+        color: #334155;
+        margin-bottom: 7px;
+        text-transform: uppercase;
+        letter-spacing: 0.3px;
+    }
+
+    .input-wrapper-custom {
+        position: relative;
+    }
+
+    .input-icon-custom {
+        position: absolute;
+        left: 14px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #94a3b8;
+    }
+
+    .form-input-custom {
+        width: 100%;
+        padding: 12px 14px 12px 42px;
+        font-size: 13.5px;
+        border: 1px solid #cbd5e1;
+        border-radius: 9px;
+        color: #0f172a;
+        font-family: inherit;
+        transition: all 0.2s ease;
+        box-sizing: border-box;
+    }
+
+    .form-input-custom:focus {
+        border-color: #2563eb;
+        outline: none;
+        box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+
+    .btn-login-submit {
+        width: 100%;
+        background: #2563eb;
+        color: #ffffff;
+        border: none;
+        padding: 12px 20px;
+        border-radius: 9px;
+        font-size: 14px;
+        font-weight: 700;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        transition: all 0.2s;
+        box-shadow: 0 2px 6px rgba(37, 99, 235, 0.25);
+        margin-top: 24px;
+    }
+
+    .btn-login-submit:hover {
+        background: #1d4ed8;
+        transform: translateY(-1px);
+        box-shadow: 0 4px 10px rgba(37, 99, 235, 0.3);
+    }
+
+    .login-error-alert {
+        background: #fef2f2;
+        border: 1px solid #fecaca;
+        color: #b91c1c;
+        padding: 11px 14px;
+        border-radius: 8px;
+        font-size: 12.5px;
+        font-weight: 600;
+        margin-bottom: 18px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .login-footer-info {
+        text-align: center;
+        margin-top: 24px;
+        padding-top: 18px;
+        border-top: 1px solid #f1f5f9;
+        font-size: 12px;
+        color: #94a3b8;
+    }
+
+    .login-footer-info a {
+        color: #2563eb;
+        text-decoration: none;
+        font-weight: 600;
+    }
+</style>
+
+<div class="login-page-section">
+
+    <div class="login-container-card">
+
+        <div class="login-header-group">
+            <div class="login-brand-icon">
+                <i data-lucide="shield-lock" style="width: 24px; height: 24px;"></i>
+            </div>
+            <h2 class="login-title">Employee Portal Sign In</h2>
+            <p class="login-subtitle">Access your TechNova workstation, leave desk, and policies.</p>
+        </div>
+
+        {% if error %}
+            <div class="login-error-alert">
+                <i data-lucide="alert-circle" style="width: 16px; height: 16px; flex-shrink: 0;"></i>
+                <span>{{ error }}</span>
+            </div>
+        {% endif %}
+
+        <form method="POST" autocomplete="off">
+            {% csrf_token %}
+
+            <div class="form-group-custom">
+                <label for="username" class="form-label-custom">
+                    <i data-lucide="user" style="width: 13px; height: 13px; color: #2563eb;"></i>
+                    Username
+                </label>
+                <div class="input-wrapper-custom">
+                    <i data-lucide="at-sign" class="input-icon-custom" style="width: 16px; height: 16px;"></i>
+                    <input
+                        type="text"
+                        id="username"
+                        name="username"
+                        class="form-input-custom"
+                        placeholder="e.g. jdoe"
+                        required
+                    >
+                </div>
+            </div>
+
+            <div class="form-group-custom">
+                <label for="password" class="form-label-custom">
+                    <i data-lucide="key" style="width: 13px; height: 13px; color: #2563eb;"></i>
+                    Password
+                </label>
+                <div class="input-wrapper-custom">
+                    <i data-lucide="lock" class="input-icon-custom" style="width: 16px; height: 16px;"></i>
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        class="form-input-custom"
+                        placeholder="Enter your security password"
+                        required
+                    >
+                </div>
+            </div>
+
+            <button type="submit" class="btn-login-submit">
+                <span>Sign In</span>
+                <i data-lucide="arrow-right" style="width: 16px; height: 16px;"></i>
+            </button>
+        </form>
+
+        <div class="login-footer-info">
+            Protected by TechNova Enterprise Access Control.<br>
+            Forgot your credentials? Contact <a href="#">IT Helpdesk</a>
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        if (window.lucide) {
+            lucide.createIcons();
+        }
+    });
+</script>
+
+{% endblock %}

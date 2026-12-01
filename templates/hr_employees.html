@@ -1,0 +1,343 @@
+{% extends 'hr_base.html' %}
+
+{% block title %}Employee Directory{% endblock %}
+
+{% block extra_css %}
+<style>
+    .directory-header-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 22px;
+        flex-wrap: wrap;
+        gap: 16px;
+    }
+
+    .directory-title-wrap h2 {
+        font-size: 22px;
+        font-weight: 800;
+        color: #0f172a;
+        margin: 0;
+        letter-spacing: -0.02em;
+    }
+
+    .directory-title-wrap p {
+        font-size: 13px;
+        color: #64748b;
+        margin: 4px 0 0;
+    }
+
+    /* DIRECTORY TOOLBAR */
+    .directory-toolbar {
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
+        padding: 14px 18px;
+        margin-bottom: 20px;
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        align-items: center;
+    }
+
+    .search-input-box {
+        position: relative;
+        flex: 1;
+        min-width: 240px;
+    }
+
+    .search-input-box input {
+        width: 100%;
+        padding: 9px 14px 9px 36px;
+        border: 1px solid #cbd5e1;
+        border-radius: 8px;
+        font-size: 13px;
+        color: #0f172a;
+        outline: none;
+        background: #ffffff;
+        transition: all 0.2s;
+    }
+
+    .search-input-box input:focus {
+        border-color: #2563eb;
+        box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+    }
+
+    .search-input-box i {
+        position: absolute;
+        left: 12px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #94a3b8;
+    }
+
+    .filter-select {
+        padding: 9px 14px;
+        border: 1px solid #cbd5e1;
+        border-radius: 8px;
+        font-size: 13px;
+        color: #0f172a;
+        background: #ffffff;
+        outline: none;
+        cursor: pointer;
+    }
+
+    /* DIRECTORY TABLE */
+    .table-container-card {
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+    }
+
+    .table-custom {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 13px;
+        text-align: left;
+    }
+
+    .table-custom th {
+        background: #f8fafc;
+        color: #475569;
+        font-size: 11.5px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.4px;
+        padding: 14px 16px;
+        border-bottom: 1px solid #e2e8f0;
+    }
+
+    .table-custom td {
+        padding: 13px 16px;
+        border-bottom: 1px solid #f1f5f9;
+        color: #1e293b;
+        vertical-align: middle;
+    }
+
+    .table-custom tbody tr {
+        transition: background-color 0.15s ease;
+    }
+
+    .table-custom tbody tr:hover {
+        background-color: #f8fafc;
+    }
+
+    .emp-id-badge {
+        font-family: monospace;
+        font-weight: 700;
+        color: #2563eb;
+        background: #eff6ff;
+        padding: 3px 8px;
+        border-radius: 6px;
+        font-size: 12px;
+    }
+
+    .emp-name-cell {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .emp-avatar-circle {
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #3b82f6, #2563eb);
+        color: #ffffff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        font-size: 12px;
+        flex-shrink: 0;
+    }
+
+    .workmode-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        padding: 3px 9px;
+        border-radius: 20px;
+        font-size: 11.5px;
+        font-weight: 600;
+        background: #f1f5f9;
+        color: #334155;
+    }
+
+    .status-pill-custom {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        padding: 3px 10px;
+        border-radius: 20px;
+        font-size: 11px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.3px;
+    }
+
+    .status-pill-custom.active {
+        background: #ecfdf5;
+        color: #047857;
+        border: 1px solid #a7f3d0;
+    }
+
+    .status-pill-custom.deactivated, .status-pill-custom.inactive {
+        background: #fef2f2;
+        color: #b91c1c;
+        border: 1px solid #fecaca;
+    }
+
+    .btn-action-profile {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        padding: 5px 11px;
+        border-radius: 6px;
+        font-size: 12px;
+        font-weight: 600;
+        color: #2563eb;
+        background: #eff6ff;
+        border: 1px solid #bfdbfe;
+        text-decoration: none;
+        transition: all 0.15s;
+    }
+
+    .btn-action-profile:hover {
+        background: #2563eb;
+        color: #ffffff;
+        border-color: #2563eb;
+    }
+</style>
+{% endblock %}
+
+{% block hr_content %}
+<div class="card-box" style="padding: 24px;">
+
+    <!-- Directory Header -->
+    <div class="directory-header-row">
+        <div class="directory-title-wrap">
+            <h2>Employee Directory</h2>
+            <p>Enterprise personnel records and workforce status (Total: {{ total_count }} staff members).</p>
+        </div>
+        <div style="display: flex; gap: 10px;">
+            <a href="{% url 'hr_add_employee' %}" class="btn btn-primary">
+                <i data-lucide="user-plus" style="width: 16px; height: 16px;"></i>
+                <span>Add Employee</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- Search & Filter Toolbar -->
+    <form method="GET" action="{% url 'hr_employees' %}" class="directory-toolbar">
+        <div class="search-input-box">
+            <i data-lucide="search" style="width: 15px; height: 15px;"></i>
+            <input type="text" name="search" placeholder="Search by name, ID or designation..." value="{{ search_query }}">
+        </div>
+        
+        <select name="dept" class="filter-select" onchange="this.form.submit()">
+            <option value="">All Departments</option>
+            {% for d in departments %}
+                <option value="{{ d }}" {% if dept_filter == d %}selected{% endif %}>{{ d }}</option>
+            {% endfor %}
+        </select>
+
+        <button type="submit" class="btn btn-outline" style="padding: 9px 16px;">Filter</button>
+        {% if search_query or dept_filter %}
+            <a href="{% url 'hr_employees' %}" class="btn btn-outline" style="color: #64748b; padding: 9px 14px;">Reset</a>
+        {% endif %}
+
+        <div style="margin-left: auto; font-size: 11.5px; color: #64748b; background: #ffffff; border: 1px solid #e2e8f0; padding: 6px 12px; border-radius: 6px; display: inline-flex; align-items: center; gap: 6px;">
+            <i data-lucide="info" style="width: 14px; height: 14px; color: #2563eb;"></i>
+            <span>Leave format: <strong>Remaining / Total Quota</strong></span>
+        </div>
+    </form>
+
+    <!-- Table Container -->
+    <div class="table-container-card">
+        <div style="overflow-x: auto;">
+            <table class="table-custom">
+                <thead>
+                    <tr>
+                        <th>Employee ID</th>
+                        <th>Name</th>
+                        <th>Department</th>
+                        <th>Designation</th>
+                        <th>Work Mode</th>
+                        <th title="Remaining Casual Leaves / Total Quota (12)">Casual Leave</th>
+                        <th title="Remaining Annual Leaves / Total Quota (18)">Annual Leave</th>
+                        <th>Status</th>
+                        <th style="text-align: right;">Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for emp in employees %}
+                        <tr>
+                            <td>
+                                <span class="emp-id-badge">#{{ emp.Employee_ID }}</span>
+                            </td>
+                            <td>
+                                <div class="emp-name-cell">
+                                    <div class="emp-avatar-circle">
+                                        {{ emp.Emp_name|slice:":1"|upper }}
+                                    </div>
+                                    <a href="{% url 'hr_employee_detail' emp.Employee_ID %}" style="font-weight: 700; color: #0f172a; text-decoration: none;">
+                                        {{ emp.Emp_name }}
+                                    </a>
+                                </div>
+                            </td>
+                            <td>{{ emp.Department }}</td>
+                            <td><span style="color: #475569;">{{ emp.Designation }}</span></td>
+                            <td>
+                                <span class="workmode-pill">
+                                    <i data-lucide="{% if emp.Work_Mode|lower == 'remote' %}home{% elif emp.Work_Mode|lower == 'hybrid' %}shuffle{% else %}building-2{% endif %}" style="width: 12px; height: 12px;"></i>
+                                    {{ emp.Work_Mode }}
+                                </span>
+                            </td>
+                            <td>
+                                <span style="font-weight: 800; color: #2563eb;">{{ emp.Casual_Leave }}</span>
+                                <span style="color: #94a3b8; font-size: 11.5px;"> / 12</span>
+                            </td>
+                            <td>
+                                <span style="font-weight: 800; color: #059669;">{{ emp.Annual_Leave }}</span>
+                                <span style="color: #94a3b8; font-size: 11.5px;"> / 18</span>
+                            </td>
+                            <td>
+                                <span class="status-pill-custom {% if emp.Status|lower == 'active' %}active{% else %}deactivated{% endif %}">
+                                    ● {{ emp.Status }}
+                                </span>
+                            </td>
+                            <td style="text-align: right;">
+                                <a href="{% url 'hr_employee_detail' emp.Employee_ID %}" class="btn-action-profile">
+                                    <span>Profile</span>
+                                    <i data-lucide="arrow-right" style="width: 13px; height: 13px;"></i>
+                                </a>
+                            </td>
+                        </tr>
+                    {% empty %}
+                        <tr>
+                            <td colspan="9" style="text-align: center; padding: 40px; color: #64748b;">
+                                <div style="display: flex; flex-direction: column; align-items: center; gap: 8px;">
+                                    <i data-lucide="users-2" style="width: 32px; height: 32px; color: #94a3b8;"></i>
+                                    <span style="font-weight: 700; font-size: 14px; color: #0f172a;">No employees found</span>
+                                    <span style="font-size: 12px; color: #64748b;">Try adjusting your search criteria or add a new employee.</span>
+                                </div>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        if (window.lucide) {
+            lucide.createIcons();
+        }
+    });
+</script>
+{% endblock %}

@@ -1,0 +1,439 @@
+{% extends 'base.html' %}
+
+{% block title %}Apply for Leave{% endblock %}
+
+{% block content %}
+
+<style>
+    .leave-page-wrapper {
+        width: 92%;
+        max-width: 780px;
+        margin: 36px auto 70px;
+    }
+
+    .leave-form-card {
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 16px;
+        padding: 36px 40px;
+        box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.05), 0 8px 10px -6px rgba(15, 23, 42, 0.02);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .leave-form-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+        background: linear-gradient(90deg, #2563eb 0%, #06b6d4 100%);
+    }
+
+    .leave-form-header {
+        border-bottom: 1px solid #f1f5f9;
+        padding-bottom: 22px;
+        margin-bottom: 26px;
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 20px;
+        flex-wrap: wrap;
+    }
+
+    .leave-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 4px 10px;
+        border-radius: 20px;
+        background: #eff6ff;
+        color: #2563eb;
+        font-size: 11.5px;
+        font-weight: 700;
+        margin-bottom: 8px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .leave-form-header h1 {
+        margin: 0;
+        font-size: 24px;
+        font-weight: 800;
+        color: #0f172a;
+        letter-spacing: -0.02em;
+    }
+
+    .leave-form-header p {
+        margin: 5px 0 0;
+        font-size: 13.5px;
+        color: #64748b;
+    }
+
+    .employee-pill {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
+        padding: 14px 18px;
+        margin-bottom: 26px;
+    }
+
+    .emp-avatar-badge {
+        width: 42px;
+        height: 42px;
+        border-radius: 10px;
+        background: linear-gradient(135deg, #2563eb, #3b82f6);
+        color: #ffffff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        font-size: 16px;
+        flex-shrink: 0;
+    }
+
+    .emp-pill-details {
+        font-size: 13px;
+        color: #475569;
+        line-height: 1.45;
+    }
+
+    .emp-pill-details strong {
+        color: #0f172a;
+        font-size: 14px;
+    }
+
+    /* LEAVE BALANCE QUICK METRIC BAR */
+    .balance-preview-bar {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+        margin-bottom: 24px;
+    }
+
+    .balance-preview-item {
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        border-radius: 10px;
+        padding: 12px 16px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .balance-preview-label {
+        font-size: 12px;
+        font-weight: 600;
+        color: #64748b;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    .balance-preview-val {
+        font-size: 15px;
+        font-weight: 800;
+        color: #0f172a;
+    }
+
+    /* FORM STYLES */
+    .form-group {
+        margin-bottom: 22px;
+    }
+
+    .form-group label {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 12.5px;
+        font-weight: 700;
+        color: #334155;
+        margin-bottom: 8px;
+        text-transform: uppercase;
+        letter-spacing: 0.3px;
+    }
+
+    .form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 18px;
+    }
+
+    .form-control, select.form-control, textarea.form-control, input.form-control {
+        width: 100%;
+        padding: 11px 15px;
+        font-size: 13.5px;
+        border: 1px solid #cbd5e1;
+        border-radius: 9px;
+        background-color: #ffffff;
+        color: #0f172a;
+        font-family: inherit;
+        transition: all 0.2s ease;
+        box-sizing: border-box;
+    }
+
+    .form-control:focus, select.form-control:focus, textarea.form-control:focus, input.form-control:focus {
+        border-color: #2563eb;
+        outline: none;
+        box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+
+    textarea.form-control {
+        min-height: 105px;
+        resize: vertical;
+        line-height: 1.5;
+    }
+
+    .field-error {
+        color: #dc2626;
+        font-size: 12px;
+        font-weight: 600;
+        margin-top: 6px;
+        display: flex;
+        align-items: center;
+        gap: 4px;
+    }
+
+    .error-box {
+        background: #fef2f2;
+        border: 1px solid #fecaca;
+        color: #991b1b;
+        padding: 14px 18px;
+        border-radius: 10px;
+        margin-bottom: 24px;
+        font-size: 13px;
+    }
+
+    .error-box ul {
+        margin: 6px 0 0 20px;
+        padding: 0;
+    }
+
+    /* ACTIONS */
+    .form-actions {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        margin-top: 32px;
+        padding-top: 24px;
+        border-top: 1px solid #f1f5f9;
+        flex-wrap: wrap;
+    }
+
+    .btn-submit {
+        background: #2563eb;
+        color: #ffffff;
+        border: none;
+        padding: 11px 26px;
+        border-radius: 9px;
+        font-size: 13.5px;
+        font-weight: 700;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        transition: all 0.2s ease;
+        box-shadow: 0 2px 6px rgba(37, 99, 235, 0.25);
+    }
+
+    .btn-submit:hover {
+        background: #1d4ed8;
+        transform: translateY(-1px);
+        box-shadow: 0 4px 10px rgba(37, 99, 235, 0.3);
+    }
+
+    .btn-back {
+        color: #475569;
+        text-decoration: none;
+        font-size: 13px;
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 10px 18px;
+        border-radius: 9px;
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        transition: all 0.2s;
+    }
+
+    .btn-back:hover {
+        color: #0f172a;
+        background: #f1f5f9;
+        border-color: #cbd5e1;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 640px) {
+        .leave-form-card {
+            padding: 24px 20px;
+        }
+        .form-row, .balance-preview-bar {
+            grid-template-columns: 1fr;
+        }
+        .form-actions {
+            flex-direction: column-reverse;
+            align-items: stretch;
+        }
+        .btn-submit, .btn-back {
+            justify-content: center;
+        }
+    }
+</style>
+
+<div class="leave-page-wrapper">
+
+    <div class="leave-form-card">
+
+        <div class="leave-form-header">
+            <div>
+                <span class="leave-badge">
+                    <i data-lucide="shield-check" style="width: 14px; height: 14px;"></i>
+                    TechNova Employee Desk
+                </span>
+                <h1>Apply for Leave</h1>
+                <p>Submit your formal leave request for Department Manager and HR approval.</p>
+            </div>
+            <div>
+                <a href="{% url 'policies' %}" target="_blank" style="font-size: 12px; font-weight: 600; color: #2563eb; text-decoration: none; display: flex; align-items: center; gap: 4px;">
+                    <i data-lucide="file-text" style="width: 14px; height: 14px;"></i>
+                    <span>Review Leave Policy &rarr;</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- Employee Info Card -->
+        <div class="employee-pill">
+            <div class="emp-avatar-badge">
+                {{ employee.Emp_name|slice:":1"|upper }}
+            </div>
+            <div class="emp-pill-details">
+                Applicant: <strong>{{ employee.Emp_name }}</strong> (ID: #{{ employee.Employee_ID }})<br>
+                <span>{{ employee.Designation }} &bull; Department: {{ employee.Department }}</span>
+            </div>
+        </div>
+
+        <!-- Available Leave Balances -->
+        <div class="balance-preview-bar">
+            <div class="balance-preview-item">
+                <div class="balance-preview-label">
+                    <i data-lucide="calendar" style="width: 15px; height: 15px; color: #2563eb;"></i>
+                    <span>Casual Leave Balance</span>
+                </div>
+                <div class="balance-preview-val">{{ employee.Casual_Leave }} Days</div>
+            </div>
+            <div class="balance-preview-item">
+                <div class="balance-preview-label">
+                    <i data-lucide="sun" style="width: 15px; height: 15px; color: #059669;"></i>
+                    <span>Annual Leave Balance</span>
+                </div>
+                <div class="balance-preview-val">{{ employee.Annual_Leave }} Days</div>
+            </div>
+        </div>
+
+        {% if form.non_field_errors %}
+            <div class="error-box">
+                <strong style="display: flex; align-items: center; gap: 6px;">
+                    <i data-lucide="alert-triangle" style="width: 16px; height: 16px;"></i>
+                    Please correct the following errors:
+                </strong>
+                <ul>
+                    {% for error in form.non_field_errors %}
+                        <li>{{ error }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        {% endif %}
+
+        <form method="POST" novalidate id="leaveForm">
+            {% csrf_token %}
+
+            <div class="form-group">
+                <label for="{{ form.leave_type.id_for_label }}">
+                    <i data-lucide="tag" style="width: 13px; height: 13px; color: #2563eb;"></i>
+                    Leave Type
+                </label>
+                {{ form.leave_type }}
+                {% if form.leave_type.errors %}
+                    <div class="field-error">
+                        <i data-lucide="alert-circle" style="width: 13px; height: 13px;"></i>
+                        {{ form.leave_type.errors.0 }}
+                    </div>
+                {% endif %}
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="{{ form.start_date.id_for_label }}">
+                        <i data-lucide="calendar" style="width: 13px; height: 13px; color: #2563eb;"></i>
+                        Start Date
+                    </label>
+                    {{ form.start_date }}
+                    {% if form.start_date.errors %}
+                        <div class="field-error">
+                            <i data-lucide="alert-circle" style="width: 13px; height: 13px;"></i>
+                            {{ form.start_date.errors.0 }}
+                        </div>
+                    {% endif %}
+                </div>
+
+                <div class="form-group">
+                    <label for="{{ form.end_date.id_for_label }}">
+                        <i data-lucide="calendar-check" style="width: 13px; height: 13px; color: #2563eb;"></i>
+                        End Date
+                    </label>
+                    {{ form.end_date }}
+                    {% if form.end_date.errors %}
+                        <div class="field-error">
+                            <i data-lucide="alert-circle" style="width: 13px; height: 13px;"></i>
+                            {{ form.end_date.errors.0 }}
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="{{ form.reason.id_for_label }}">
+                    <i data-lucide="file-text" style="width: 13px; height: 13px; color: #2563eb;"></i>
+                    Reason for Leave Request
+                </label>
+                {{ form.reason }}
+                {% if form.reason.errors %}
+                    <div class="field-error">
+                        <i data-lucide="alert-circle" style="width: 13px; height: 13px;"></i>
+                        {{ form.reason.errors.0 }}
+                    </div>
+                {% endif %}
+            </div>
+
+            <div class="form-actions">
+                <a href="{% url 'portal' employee.Employee_ID %}" class="btn-back">
+                    <i data-lucide="arrow-left" style="width: 15px; height: 15px;"></i>
+                    <span>Back to Dashboard</span>
+                </a>
+                <button type="submit" class="btn-submit">
+                    <i data-lucide="send" style="width: 15px; height: 15px;"></i>
+                    <span>Submit Leave Request</span>
+                </button>
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        if (window.lucide) {
+            lucide.createIcons();
+        }
+    });
+</script>
+
+{% endblock %}

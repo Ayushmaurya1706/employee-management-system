@@ -1,0 +1,54 @@
+{% extends 'hr_base.html' %}
+
+{% block title %}HR Reports & Analytics{% endblock %}
+
+{% block hr_content %}
+<div class="card-box">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; border-bottom: 1px solid #f1f5f9; padding-bottom: 16px;">
+        <div>
+            <h2 style="font-size: 20px; font-weight: 800; color: #0f172a;">Workforce & Leave Reports</h2>
+            <p style="font-size: 13px; color: #64748b;">Consolidated analytics generated from real database records.</p>
+        </div>
+        <button onclick="window.print()" class="btn btn-primary btn-sm">
+            <i data-lucide="printer" style="width: 14px; height: 14px;"></i>
+            <span>Print / Export PDF</span>
+        </button>
+    </div>
+
+    <!-- Summary Metrics -->
+    <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 30px;">
+        <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 18px;">
+            <div style="font-size: 11px; font-weight: 600; color: #64748b; text-transform: uppercase;">Total Workforce</div>
+            <div style="font-size: 26px; font-weight: 800; color: #0f172a; margin-top: 4px;">{{ total_employees }}</div>
+        </div>
+
+        <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 18px;">
+            <div style="font-size: 11px; font-weight: 600; color: #64748b; text-transform: uppercase;">Total Leave Records</div>
+            <div style="font-size: 26px; font-weight: 800; color: var(--accent-blue); margin-top: 4px;">{{ total_leaves }}</div>
+        </div>
+
+        <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 18px;">
+            <div style="font-size: 11px; font-weight: 600; color: #64748b; text-transform: uppercase;">Approved Requests</div>
+            <div style="font-size: 26px; font-weight: 800; color: #10b981; margin-top: 4px;">{{ approved }}</div>
+        </div>
+
+        <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 18px;">
+            <div style="font-size: 11px; font-weight: 600; color: #64748b; text-transform: uppercase;">Pending Decisions</div>
+            <div style="font-size: 26px; font-weight: 800; color: #f59e0b; margin-top: 4px;">{{ pending }}</div>
+        </div>
+    </div>
+
+    <!-- Department Breakdown -->
+    <h3 style="font-size: 16px; font-weight: 700; color: #0f172a; margin-bottom: 14px;">Employees by Department</h3>
+    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px;">
+        {% for dept, count in dept_counts.items %}
+            <div style="background: #ffffff; border: 1px solid var(--border-color); border-radius: 8px; padding: 14px; display: flex; justify-content: space-between; align-items: center;">
+                <span style="font-weight: 600; color: #334155;">{{ dept }}</span>
+                <span class="status-pill active">{{ count }} Staff</span>
+            </div>
+        {% empty %}
+            <div style="color: #64748b;">No department data available.</div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

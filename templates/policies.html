@@ -1,0 +1,128 @@
+{% extends 'base.html' %}
+
+{% block title %}Company Policies{% endblock %}
+
+{% block content %}
+<!-- Page Header -->
+<div class="page-header">
+    <div class="container welcome-row">
+        <div>
+            <span class="badge badge-primary">Official Documentation</span>
+            <h1 class="welcome-title">TechNova Governance & Policies</h1>
+            <p class="welcome-subtitle">Explore official guidelines or ask the AI Assistant for immediate context-aware answers.</p>
+        </div>
+        <div>
+            <a href="{% url 'chat' %}" class="btn btn-primary">
+                <i data-lucide="sparkles" style="width: 18px; height: 18px;"></i>
+                Ask Policy AI
+            </a>
+        </div>
+    </div>
+</div>
+
+<div class="container" style="padding-bottom: 4rem;">
+    <!-- Policy Cards Grid -->
+    <div class="dashboard-grid" style="grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));">
+        
+        <!-- Leave Policy -->
+        <div class="card policy-card">
+            <div>
+                <div class="policy-badge-wrap">
+                    <span class="badge badge-primary">HR Policy</span>
+                    <span class="badge badge-success">Active 2026</span>
+                </div>
+                <div class="card-header-icon blue">
+                    <i data-lucide="umbrella" style="width: 22px; height: 22px;"></i>
+                </div>
+                <h3 class="card-title">Employee Leave Policy</h3>
+                <p class="card-desc">
+                    Comprehensive documentation covering annual casual leaves, sick leave quotas, maternity/paternity support, emergency leaves, and year-end leave encashment guidelines.
+                </p>
+                <div style="background-color: var(--bg-surface); padding: 0.85rem; border-radius: var(--radius-sm); margin-bottom: 1.25rem; font-size: 0.85rem;">
+                    <strong>Key Highlights:</strong>
+                    <ul style="margin-left: 1.2rem; margin-top: 0.35rem; color: var(--text-muted);">
+                        <li>12 Casual Leaves per calendar year</li>
+                        <li>Sick leave documentation guidelines</li>
+                        <li>Prior approval required for planned leaves</li>
+                    </ul>
+                </div>
+            </div>
+            <div>
+                <div class="policy-meta">
+                    <span><i data-lucide="file-check" style="width: 14px; height: 14px; vertical-align: middle;"></i> Employee_Leave_Policy.pdf</span>
+                    <a href="{% url 'chat' %}" style="margin-left: auto; color: var(--primary); font-weight: 600; text-decoration: none; font-size: 0.85rem; display: inline-flex; align-items: center; gap: 0.25rem;">
+                        Ask AI <i data-lucide="arrow-right" style="width: 14px; height: 14px;"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Work From Home Policy -->
+        <div class="card policy-card">
+            <div>
+                <div class="policy-badge-wrap">
+                    <span class="badge badge-primary">Operations</span>
+                    <span class="badge badge-success">Active 2026</span>
+                </div>
+                <div class="card-header-icon cyan">
+                    <i data-lucide="laptop" style="width: 22px; height: 22px;"></i>
+                </div>
+                <h3 class="card-title">Work From Home Policy</h3>
+                <p class="card-desc">
+                    Rules and eligibility criteria for flexible and hybrid working environments, workstation equipment requirements, availability hours, and team collaboration guidelines.
+                </p>
+                <div style="background-color: var(--bg-surface); padding: 0.85rem; border-radius: var(--radius-sm); margin-bottom: 1.25rem; font-size: 0.85rem;">
+                    <strong>Key Highlights:</strong>
+                    <ul style="margin-left: 1.2rem; margin-top: 0.35rem; color: var(--text-muted);">
+                        <li>Hybrid work schedules (up to 2 remote days)</li>
+                        <li>Stable broadband connection requirement</li>
+                        <li>Mandatory presence during core collaboration hours</li>
+                    </ul>
+                </div>
+            </div>
+            <div>
+                <div class="policy-meta">
+                    <span><i data-lucide="file-check" style="width: 14px; height: 14px; vertical-align: middle;"></i> Work_From_Home_Policy.pdf</span>
+                    <a href="{% url 'chat' %}" style="margin-left: auto; color: var(--primary); font-weight: 600; text-decoration: none; font-size: 0.85rem; display: inline-flex; align-items: center; gap: 0.25rem;">
+                        Ask AI <i data-lucide="arrow-right" style="width: 14px; height: 14px;"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- IT Security Policy -->
+        <div class="card policy-card">
+            <div>
+                <div class="policy-badge-wrap">
+                    <span class="badge badge-primary">IT & Compliance</span>
+                    <span class="badge badge-warning">High Priority</span>
+                </div>
+                <div class="card-header-icon purple">
+                    <i data-lucide="shield" style="width: 22px; height: 22px;"></i>
+                </div>
+                <h3 class="card-title">IT Security Policy</h3>
+                <p class="card-desc">
+                    Enterprise information security standards, acceptable device usage, multi-factor authentication (MFA) protocols, data protection, and incident reporting procedures.
+                </p>
+                <div style="background-color: var(--bg-surface); padding: 0.85rem; border-radius: var(--radius-sm); margin-bottom: 1.25rem; font-size: 0.85rem;">
+                    <strong>Key Highlights:</strong>
+                    <ul style="margin-left: 1.2rem; margin-top: 0.35rem; color: var(--text-muted);">
+                        <li>Strict password rotation & MFA mandatory</li>
+                        <li>Authorized VPN required on public networks</li>
+                        <li>Immediate reporting protocol for security incidents</li>
+                    </ul>
+                </div>
+            </div>
+            <div>
+                <div class="policy-meta">
+                    <span><i data-lucide="file-check" style="width: 14px; height: 14px; vertical-align: middle;"></i> IT_Security_Policy.pdf</span>
+                    <a href="{% url 'chat' %}" style="margin-left: auto; color: var(--primary); font-weight: 600; text-decoration: none; font-size: 0.85rem; display: inline-flex; align-items: center; gap: 0.25rem;">
+                        Ask AI <i data-lucide="arrow-right" style="width: 14px; height: 14px;"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+{% endblock %}

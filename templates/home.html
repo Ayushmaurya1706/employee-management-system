@@ -1,0 +1,962 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}TechNova - Your Digital Workplace, Simplified{% endblock %}
+
+{% block content %}
+
+<style>
+    /* ==========================================================================
+       HERO SECTION WITH MODERN MESH GRADIENT
+       ========================================================================== */
+    .hero-wrapper {
+        position: relative;
+        background: radial-gradient(circle at 85% 30%, rgba(219, 234, 254, 0.7) 0%, rgba(238, 242, 255, 0.45) 35%, rgba(248, 250, 252, 0.2) 70%),
+                    linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+        overflow: hidden;
+        padding: 55px 0 65px 0;
+        border-bottom: 1px solid #edf2f7;
+    }
+
+    .hero-container {
+        display: grid;
+        grid-template-columns: 1.05fr 1fr;
+        align-items: center;
+        gap: 40px;
+    }
+
+    /* Left Hero Content */
+    .hero-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        background: #eef2ff;
+        color: #3b82f6;
+        font-size: 12px;
+        font-weight: 600;
+        padding: 5px 13px;
+        border-radius: 9999px;
+        border: 1px solid #dbeafe;
+        margin-bottom: 18px;
+    }
+
+    .hero-heading {
+        font-size: 44px;
+        font-weight: 800;
+        line-height: 1.15;
+        color: #0f172a;
+        margin-bottom: 18px;
+        letter-spacing: -0.025em;
+    }
+
+    .hero-heading-highlight {
+        color: #2563eb;
+        display: block;
+    }
+
+    .hero-desc {
+        font-size: 15px;
+        line-height: 1.65;
+        color: #64748b;
+        max-width: 480px;
+        margin-bottom: 28px;
+    }
+
+    .hero-buttons {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        flex-wrap: wrap;
+    }
+
+    .hero-btn-primary {
+        background: #2563eb;
+        color: #ffffff;
+        padding: 11px 22px;
+        border-radius: 8px;
+        font-size: 14px;
+        font-weight: 600;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        box-shadow: 0 4px 14px rgba(37, 99, 235, 0.25);
+        transition: all 0.2s ease;
+    }
+
+    .hero-btn-primary:hover {
+        background: #1d4ed8;
+        transform: translateY(-1px);
+        box-shadow: 0 6px 18px rgba(37, 99, 235, 0.35);
+        color: #ffffff;
+    }
+
+    .hero-btn-secondary {
+        background: #ffffff;
+        color: #2563eb;
+        border: 1px solid #bfdbfe;
+        padding: 10px 20px;
+        border-radius: 8px;
+        font-size: 14px;
+        font-weight: 600;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        transition: all 0.2s ease;
+    }
+
+    .hero-btn-secondary:hover {
+        background: #eff6ff;
+        border-color: #93c5fd;
+        color: #1d4ed8;
+    }
+
+    /* Right Hero Visual / Device Mockup */
+    .hero-visual-wrapper {
+        position: relative;
+        padding: 40px 30px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .glow-backdrop {
+        position: absolute;
+        width: 380px;
+        height: 380px;
+        background: radial-gradient(circle, rgba(147, 197, 253, 0.45) 0%, rgba(199, 210, 254, 0.35) 45%, transparent 70%);
+        border-radius: 50%;
+        filter: blur(35px);
+        z-index: 0;
+        pointer-events: none;
+    }
+
+    .device-screen {
+        position: relative;
+        z-index: 1;
+        width: 100%;
+        max-width: 440px;
+        background: #0f172a;
+        border-radius: 14px;
+        padding: 7px;
+        box-shadow: 0 20px 40px -10px rgba(15, 23, 42, 0.25), 0 0 0 1px rgba(15, 23, 42, 0.08);
+    }
+
+    .device-inner {
+        background: #ffffff;
+        border-radius: 9px;
+        overflow: hidden;
+        border: 1px solid #e2e8f0;
+    }
+
+    .device-nav {
+        background: #1e293b;
+        color: #ffffff;
+        padding: 9px 14px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-size: 11px;
+        font-weight: 600;
+    }
+
+    .device-brand {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    .device-brand span {
+        color: #38bdf8;
+    }
+
+    .device-body {
+        display: grid;
+        grid-template-columns: 85px 1fr;
+        min-height: 185px;
+        background: #f8fafc;
+    }
+
+    .device-sidebar {
+        background: #ffffff;
+        border-right: 1px solid #edf2f7;
+        padding: 10px 8px;
+        font-size: 9px;
+        color: #64748b;
+        display: flex;
+        flex-direction: column;
+        gap: 7px;
+    }
+
+    .device-sidebar-item {
+        padding: 4px 6px;
+        border-radius: 4px;
+        font-weight: 500;
+        display: flex;
+        align-items: center;
+        gap: 4px;
+    }
+
+    .device-sidebar-item.active {
+        background: #eff6ff;
+        color: #2563eb;
+        font-weight: 600;
+    }
+
+    .device-content {
+        padding: 12px 14px;
+    }
+
+    .device-header {
+        font-size: 11px;
+        font-weight: 700;
+        color: #0f172a;
+        margin-bottom: 2px;
+    }
+
+    .device-sub {
+        font-size: 8px;
+        color: #94a3b8;
+        margin-bottom: 10px;
+    }
+
+    .device-cards {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+        margin-bottom: 10px;
+    }
+
+    .device-card-mini {
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 6px;
+        padding: 7px;
+        font-size: 8px;
+    }
+
+    .device-card-label {
+        color: #64748b;
+        margin-bottom: 2px;
+    }
+
+    .device-card-val {
+        font-weight: 700;
+        color: #0f172a;
+        font-size: 10px;
+    }
+
+    .device-bar-chart {
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 6px;
+        padding: 8px;
+        display: flex;
+        align-items: flex-end;
+        gap: 6px;
+        height: 48px;
+    }
+
+    .chart-bar {
+        flex: 1;
+        background: #38bdf8;
+        border-radius: 2px;
+    }
+
+    /* Floating Satellite Pills matching reference image */
+    .float-card {
+        position: absolute;
+        z-index: 2;
+        background: #ffffff;
+        border: 1px solid rgba(226, 232, 240, 0.85);
+        border-radius: 12px;
+        padding: 7px 14px;
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        box-shadow: 0 10px 25px -5px rgba(30, 41, 59, 0.12), 0 4px 6px -2px rgba(30, 41, 59, 0.05);
+        backdrop-filter: blur(8px);
+        font-size: 12px;
+        font-weight: 600;
+        color: #0f172a;
+        white-space: nowrap;
+        animation: floatGentle 4s ease-in-out infinite alternate;
+    }
+
+    .float-card .pill-icon {
+        width: 26px;
+        height: 26px;
+        border-radius: 7px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 13px;
+    }
+
+    .float-services {
+        top: 8px;
+        left: -15px;
+        animation-delay: 0s;
+    }
+    .float-services .pill-icon { background: #eff6ff; color: #2563eb; }
+
+    .float-policies {
+        top: 8px;
+        right: -15px;
+        animation-delay: 1.2s;
+    }
+    .float-policies .pill-icon { background: #faf5ff; color: #9333ea; }
+
+    .float-ai {
+        bottom: 8px;
+        left: -20px;
+        animation-delay: 2.1s;
+    }
+    .float-ai .pill-icon { background: #ecfdf5; color: #059669; }
+
+    .float-leave {
+        bottom: 8px;
+        right: -20px;
+        animation-delay: 0.8s;
+    }
+    .float-leave .pill-icon { background: #fff7ed; color: #ea580c; }
+
+    @keyframes floatGentle {
+        0% { transform: translateY(0px); }
+        100% { transform: translateY(-7px); }
+    }
+
+    /* ==========================================================================
+       EMPLOYEE SERVICES (4 CARDS GRID)
+       ========================================================================== */
+    .services-section {
+        padding: 70px 0 65px;
+        background: #ffffff;
+    }
+
+    .section-header-center {
+        text-align: center;
+        margin-bottom: 40px;
+    }
+
+    .section-headline {
+        font-size: 30px;
+        font-weight: 800;
+        color: #0f172a;
+        margin-bottom: 8px;
+        letter-spacing: -0.02em;
+    }
+
+    .section-subtext {
+        font-size: 14px;
+        color: #64748b;
+    }
+
+    .services-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 20px;
+    }
+
+    .service-card {
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 14px;
+        padding: 24px 22px;
+        text-decoration: none;
+        color: inherit;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        min-height: 205px;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+        transition: all 0.25s ease;
+    }
+
+    .service-card:hover {
+        transform: translateY(-4px);
+        border-color: #cbd5e1;
+        box-shadow: 0 12px 24px -6px rgba(15, 23, 42, 0.08);
+    }
+
+    .service-icon-box {
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 16px;
+    }
+
+    .icon-blue { background: #eff6ff; color: #2563eb; }
+    .icon-purple { background: #faf5ff; color: #9333ea; }
+    .icon-green { background: #ecfdf5; color: #059669; }
+    .icon-orange { background: #fff7ed; color: #ea580c; }
+
+    .service-title {
+        font-size: 16px;
+        font-weight: 700;
+        color: #0f172a;
+        margin-bottom: 8px;
+    }
+
+    .service-desc {
+        font-size: 12.5px;
+        color: #64748b;
+        line-height: 1.5;
+        margin-bottom: 16px;
+    }
+
+    .service-arrow {
+        color: #2563eb;
+        font-size: 15px;
+        font-weight: 600;
+        margin-top: auto;
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        transition: transform 0.2s ease;
+    }
+
+    .service-card:hover .service-arrow {
+        transform: translateX(4px);
+    }
+
+    /* ==========================================================================
+       WHY TECHNOVA PORTAL? (FEATURES ROW)
+       ========================================================================== */
+    .why-section {
+        padding: 60px 0 65px;
+        background: #f8fafc;
+        border-top: 1px solid #edf2f7;
+        border-bottom: 1px solid #edf2f7;
+    }
+
+    .why-grid {
+        display: grid;
+        grid-template-columns: 1.15fr 3.2fr;
+        gap: 45px;
+        align-items: center;
+    }
+
+    .why-lead h2 {
+        font-size: 27px;
+        font-weight: 800;
+        color: #0f172a;
+        line-height: 1.25;
+        margin-bottom: 8px;
+    }
+
+    .why-lead h2 span {
+        color: #2563eb;
+    }
+
+    .why-lead p {
+        font-size: 13.5px;
+        color: #64748b;
+        line-height: 1.5;
+    }
+
+    .why-features {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 20px;
+    }
+
+    .why-item {
+        text-align: center;
+    }
+
+    .why-item-icon {
+        width: 44px;
+        height: 44px;
+        border-radius: 10px;
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #2563eb;
+        margin: 0 auto 10px auto;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+    }
+
+    .why-item-title {
+        font-size: 13.5px;
+        font-weight: 700;
+        color: #0f172a;
+        margin-bottom: 5px;
+    }
+
+    .why-item-desc {
+        font-size: 11.5px;
+        color: #64748b;
+        line-height: 1.45;
+    }
+
+    /* ==========================================================================
+       AI ASSISTANT CTA BANNER
+       ========================================================================== */
+    .cta-section {
+        padding: 40px 0 60px;
+        background: #ffffff;
+    }
+
+    .cta-banner {
+        background: linear-gradient(100deg, #6366f1 0%, #2563eb 50%, #06b6d4 100%);
+        border-radius: 16px;
+        padding: 24px 34px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        color: #ffffff;
+        box-shadow: 0 14px 30px -8px rgba(37, 99, 235, 0.4);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .cta-banner::before {
+        content: '';
+        position: absolute;
+        top: -50%;
+        right: -10%;
+        width: 300px;
+        height: 300px;
+        background: radial-gradient(circle, rgba(255, 255, 255, 0.18) 0%, transparent 70%);
+        border-radius: 50%;
+        pointer-events: none;
+    }
+
+    .cta-content {
+        display: flex;
+        align-items: center;
+        gap: 22px;
+        z-index: 1;
+    }
+
+    .cta-icon-pill {
+        width: 48px;
+        height: 48px;
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.18);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #ffffff;
+        font-size: 22px;
+        flex-shrink: 0;
+    }
+
+    .cta-divider {
+        width: 1px;
+        height: 40px;
+        background: rgba(255, 255, 255, 0.25);
+    }
+
+    .cta-title {
+        font-size: 18px;
+        font-weight: 700;
+        margin-bottom: 3px;
+    }
+
+    .cta-subtext {
+        font-size: 13px;
+        color: rgba(255, 255, 255, 0.9);
+    }
+
+    .cta-button {
+        background: #ffffff;
+        color: #1e293b;
+        font-size: 13.5px;
+        font-weight: 700;
+        padding: 10px 20px;
+        border-radius: 8px;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        transition: all 0.2s ease;
+        white-space: nowrap;
+        z-index: 1;
+    }
+
+    .cta-button:hover {
+        background: #f8fafc;
+        transform: translateY(-1px);
+        box-shadow: 0 6px 14px rgba(0, 0, 0, 0.15);
+        color: #0f172a;
+    }
+
+    /* ==========================================================================
+       RESPONSIVE BREAKPOINTS
+       ========================================================================== */
+    @media (max-width: 1024px) {
+        .hero-container {
+            grid-template-columns: 1fr;
+            text-align: center;
+        }
+
+        .hero-desc {
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-buttons {
+            justify-content: center;
+        }
+
+        .hero-visual-wrapper {
+            margin-top: 20px;
+        }
+
+        .services-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .why-grid {
+            grid-template-columns: 1fr;
+            text-align: center;
+        }
+
+        .why-features {
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+        }
+
+        .cta-banner {
+            flex-direction: column;
+            gap: 20px;
+            text-align: center;
+        }
+
+        .cta-content {
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .cta-divider {
+            display: none;
+        }
+    }
+
+    @media (max-width: 640px) {
+        .hero-heading {
+            font-size: 32px;
+        }
+
+        .services-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .why-features {
+            grid-template-columns: 1fr;
+        }
+
+        .float-card {
+            display: none; /* Hide floating pills on small mobile for clean viewport */
+        }
+    }
+</style>
+
+<!-- 1. HERO SECTION -->
+<section class="hero-wrapper">
+    <div class="container hero-container">
+
+        <!-- Left Content -->
+        <div class="hero-content">
+            <div class="hero-badge">
+                <i data-lucide="shield-check" style="width: 14px; height: 14px;"></i>
+                <span>TechNova Employee Portal</span>
+            </div>
+
+            <h1 class="hero-heading">
+                Your Digital Workplace,
+                <span class="hero-heading-highlight">Simplified.</span>
+            </h1>
+
+            <p class="hero-desc">
+                A centralized employee portal to manage your work life, access company policies, apply for leave, and get instant answers from our AI-powered policy assistant.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="{% url 'employee_login' %}" class="hero-btn-primary">
+                    <i data-lucide="user" style="width: 17px; height: 17px;"></i>
+                    <span>Employee Portal</span>
+                    <i data-lucide="arrow-right" style="width: 16px; height: 16px;"></i>
+                </a>
+
+                <a href="{% url 'chat' %}" class="hero-btn-secondary">
+                    <i data-lucide="sparkles" style="width: 16px; height: 16px;"></i>
+                    <span>Ask AI Assistant</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- Right Device / Dashboard Visual -->
+        <div class="hero-visual-wrapper">
+            <div class="glow-backdrop"></div>
+
+            <!-- Floating Pill 1: Employee Services -->
+            <div class="float-card float-services">
+                <div class="pill-icon">
+                    <i data-lucide="user" style="width: 15px; height: 15px;"></i>
+                </div>
+                <span>Employee Services</span>
+            </div>
+
+            <!-- Floating Pill 2: Company Policies -->
+            <div class="float-card float-policies">
+                <div class="pill-icon">
+                    <i data-lucide="file-text" style="width: 15px; height: 15px;"></i>
+                </div>
+                <span>Company Policies</span>
+            </div>
+
+            <!-- Laptop / Screen Mockup -->
+            <div class="device-screen">
+                <div class="device-inner">
+                    <div class="device-nav">
+                        <div class="device-brand">
+                            <i data-lucide="cpu" style="width: 13px; height: 13px;"></i>
+                            <span>TechNova Portal</span>
+                        </div>
+                        <div>
+                            <i data-lucide="user-circle" style="width: 15px; height: 15px;"></i>
+                        </div>
+                    </div>
+
+                    <div class="device-body">
+                        <div class="device-sidebar">
+                            <div class="device-sidebar-item active">
+                                <i data-lucide="layout-dashboard" style="width: 10px; height: 10px;"></i>
+                                Dashboard
+                            </div>
+                            <div class="device-sidebar-item">
+                                <i data-lucide="calendar" style="width: 10px; height: 10px;"></i>
+                                Leave & Attendance
+                            </div>
+                            <div class="device-sidebar-item">
+                                <i data-lucide="book-open" style="width: 10px; height: 10px;"></i>
+                                Policies
+                            </div>
+                            <div class="device-sidebar-item">
+                                <i data-lucide="sparkles" style="width: 10px; height: 10px;"></i>
+                                AI Assistant
+                            </div>
+                        </div>
+
+                        <div class="device-content">
+                            <div class="device-header">Welcome, Employee 👋</div>
+                            <div class="device-sub">Employee Portal Overview</div>
+
+                            <div class="device-cards">
+                                <div class="device-card-mini">
+                                    <div class="device-card-label">Casual Leave</div>
+                                    <div class="device-card-val" style="color: #059669;">12 Days</div>
+                                </div>
+                                <div class="device-card-mini">
+                                    <div class="device-card-label">Annual Leave</div>
+                                    <div class="device-card-val" style="color: #2563eb;">15 Days</div>
+                                </div>
+                            </div>
+
+                            <div class="device-bar-chart">
+                                <div class="chart-bar" style="height: 40%;"></div>
+                                <div class="chart-bar" style="height: 65%;"></div>
+                                <div class="chart-bar" style="height: 35%;"></div>
+                                <div class="chart-bar" style="height: 85%;"></div>
+                                <div class="chart-bar" style="height: 55%;"></div>
+                                <div class="chart-bar" style="height: 95%;"></div>
+                                <div class="chart-bar" style="height: 70%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Floating Pill 3: AI Policy Assistant -->
+            <div class="float-card float-ai">
+                <div class="pill-icon">
+                    <i data-lucide="bot" style="width: 15px; height: 15px;"></i>
+                </div>
+                <span>AI Policy Assistant</span>
+            </div>
+
+            <!-- Floating Pill 4: Leave Management -->
+            <div class="float-card float-leave">
+                <div class="pill-icon">
+                    <i data-lucide="calendar-check" style="width: 15px; height: 15px;"></i>
+                </div>
+                <span>Leave Management</span>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- 2. EMPLOYEE SERVICES SECTION -->
+<section class="services-section">
+    <div class="container">
+
+        <div class="section-header-center">
+            <h2 class="section-headline">Employee Services</h2>
+            <p class="section-subtext">Access all key employee tools and resources in one place.</p>
+        </div>
+
+        <div class="services-grid">
+
+            <!-- Card 1: Employee Portal -->
+            <a href="{% url 'employee_login' %}" class="service-card">
+                <div>
+                    <div class="service-icon-box icon-blue">
+                        <i data-lucide="user" style="width: 22px; height: 22px;"></i>
+                    </div>
+                    <div class="service-title">Employee Portal</div>
+                    <div class="service-desc">
+                        View your profile, leave balance, and track your requests.
+                    </div>
+                </div>
+                <div class="service-arrow">
+                    <span>→</span>
+                </div>
+            </a>
+
+            <!-- Card 2: Company Policies -->
+            <a href="{% url 'policies' %}" class="service-card">
+                <div>
+                    <div class="service-icon-box icon-purple">
+                        <i data-lucide="file-text" style="width: 22px; height: 22px;"></i>
+                    </div>
+                    <div class="service-title">Company Policies</div>
+                    <div class="service-desc">
+                        Read and explore all TechNova HR, IT, and workplace policies.
+                    </div>
+                </div>
+                <div class="service-arrow">
+                    <span>→</span>
+                </div>
+            </a>
+
+            <!-- Card 3: AI Policy Assistant -->
+            <a href="{% url 'chat' %}" class="service-card">
+                <div>
+                    <div class="service-icon-box icon-green">
+                        <i data-lucide="sparkles" style="width: 22px; height: 22px;"></i>
+                    </div>
+                    <div class="service-title">AI Policy Assistant</div>
+                    <div class="service-desc">
+                        Ask questions about company policies and get instant, accurate answers.
+                    </div>
+                </div>
+                <div class="service-arrow">
+                    <span>→</span>
+                </div>
+            </a>
+
+            <!-- Card 4: Leave Management -->
+            <a href="{% url 'employee_login' %}" class="service-card">
+                <div>
+                    <div class="service-icon-box icon-orange">
+                        <i data-lucide="calendar" style="width: 22px; height: 22px;"></i>
+                    </div>
+                    <div class="service-title">Leave Management</div>
+                    <div class="service-desc">
+                        Apply for leave, view your leave history, and check status (Approved/Pending/Rejected).
+                    </div>
+                </div>
+                <div class="service-arrow">
+                    <span>→</span>
+                </div>
+            </a>
+
+        </div>
+
+    </div>
+</section>
+
+<!-- 3. WHY TECHNOVA PORTAL SECTION -->
+<section class="why-section">
+    <div class="container">
+
+        <div class="why-grid">
+
+            <div class="why-lead">
+                <h2>Why <span>TechNova Portal?</span></h2>
+                <p>A smarter and more efficient way to manage your employee experience.</p>
+            </div>
+
+            <div class="why-features">
+
+                <div class="why-item">
+                    <div class="why-item-icon">
+                        <i data-lucide="monitor" style="width: 20px; height: 20px;"></i>
+                    </div>
+                    <div class="why-item-title">Centralized Access</div>
+                    <div class="why-item-desc">All employee services in one place.</div>
+                </div>
+
+                <div class="why-item">
+                    <div class="why-item-icon">
+                        <i data-lucide="bot" style="width: 20px; height: 20px;"></i>
+                    </div>
+                    <div class="why-item-title">AI-Powered Support</div>
+                    <div class="why-item-desc">Get policy answers instantly with AI.</div>
+                </div>
+
+                <div class="why-item">
+                    <div class="why-item-icon">
+                        <i data-lucide="calendar-check-2" style="width: 20px; height: 20px;"></i>
+                    </div>
+                    <div class="why-item-title">Seamless Leave Management</div>
+                    <div class="why-item-desc">Apply, track, and manage leave requests easily.</div>
+                </div>
+
+                <div class="why-item">
+                    <div class="why-item-icon">
+                        <i data-lucide="shield-check" style="width: 20px; height: 20px;"></i>
+                    </div>
+                    <div class="why-item-title">Secure & Reliable</div>
+                    <div class="why-item-desc">Role-based access with enterprise security.</div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<!-- 4. AI ASSISTANT CTA BANNER -->
+<section class="cta-section">
+    <div class="container">
+
+        <div class="cta-banner">
+
+            <div class="cta-content">
+                <div class="cta-icon-pill">
+                    <i data-lucide="sparkles" style="width: 24px; height: 24px;"></i>
+                </div>
+
+                <div class="cta-divider"></div>
+
+                <div>
+                    <div class="cta-title">Need help with a company policy?</div>
+                    <div class="cta-subtext">Ask the TechNova AI Assistant and get instant, accurate answers.</div>
+                </div>
+            </div>
+
+            <a href="{% url 'chat' %}" class="cta-button">
+                <span>Ask AI Assistant</span>
+                <i data-lucide="arrow-right" style="width: 15px; height: 15px;"></i>
+            </a>
+
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

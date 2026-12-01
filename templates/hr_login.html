@@ -1,0 +1,108 @@
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<style>
+    .login-page {
+        min-height: 90vh;
+        padding: 60px 20px;
+        background-image: url("{% static 'Image/login.png' %}");
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+    }
+</style>
+
+<div class="login-page"
+     style="
+        min-height: 80vh;
+        padding: 60px 20px;
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+     ">
+
+    <div style="
+        max-width: 450px;
+        margin: 0 auto;
+        padding: 35px;
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    ">
+
+        <h2 style="text-align: center; margin-bottom: 25px;">
+            HR Login
+        </h2>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <label for="username">Username</label>
+
+            <input
+                type="text"
+                id="username"
+                name="username"
+                placeholder="Enter HR Username"
+                required
+                style="
+                    width: 100%;
+                    padding: 12px;
+                    margin: 8px 0 18px;
+                    border: 1px solid #ccc;
+                    border-radius: 6px;
+                    box-sizing: border-box;
+                "
+            >
+
+            <label for="password">Password</label>
+
+            <input
+                type="password"
+                id="password"
+                name="password"
+                placeholder="Enter HR Password"
+                required
+                style="
+                    width: 100%;
+                    padding: 12px;
+                    margin: 8px 0 20px;
+                    border: 1px solid #ccc;
+                    border-radius: 6px;
+                    box-sizing: border-box;
+                "
+            >
+
+            <button
+                type="submit"
+                class="btn btn-primary"
+                style="
+                    width: 100%;
+                    padding: 12px;
+                    border: none;
+                    border-radius: 6px;
+                    cursor: pointer;
+                "
+            >
+                Login as HR
+            </button>
+
+        </form>
+
+        {% if error %}
+            <p style="
+                color: #dc2626;
+                text-align: center;
+                margin-top: 15px;
+            ">
+                {{ error }}
+            </p>
+        {% endif %}
+
+    </div>
+
+</div>
+
+{% endblock %}

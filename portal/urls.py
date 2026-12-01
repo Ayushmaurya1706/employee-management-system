@@ -1,0 +1,40 @@
+from django.urls import path
+from . import views
+from . import api_views
+
+urlpatterns = [
+    path('', views.home_view, name='home'),
+    path('portal/', views.portal_view, name='portal'),
+    path('portal/<str:employee_id>/', views.portal_view, name='portal'),
+    path('policies/', views.policies_view, name='policies'),
+    path('chat/', views.chat_view, name='chat'),
+    path('logout/', views.employee_logout, name='logout'),
+    path('api/chat/', api_views.chat_api, name='chat_api'),
+    path('api/conversations/', api_views.list_conversations, name='list_conversations'),
+    path('api/conversations/new/', api_views.create_conversation, name='create_conversation'),
+    path('api/conversations/<int:conv_id>/', api_views.get_conversation_detail, name='get_conversation_detail'),
+    path('api/conversations/<int:conv_id>/messages/', api_views.get_conversation_detail, name='conversation_messages'),
+    path('api/conversations/<int:conv_id>/rename/', api_views.rename_conversation, name='rename_conversation'),
+    path('api/conversations/<int:conv_id>/delete/', api_views.delete_conversation, name='delete_conversation'),
+    path('login/', views.employee_login, name='employee_login'),
+    path('portal/<str:employee_id>/apply-leave/', views.apply_leave, name='apply_leave'),
+    path('portal/<str:employee_id>/cancel-leave/<int:leave_id>/', views.cancel_leave, name='cancel_leave'),
+    # ── Employee Profile & Notifications ──────────────────────────────────────
+    path('portal/<str:employee_id>/profile/', views.employee_profile, name='employee_profile'),
+    path('portal/<str:employee_id>/notifications/', views.employee_notifications, name='employee_notifications'),
+    path('notifications/<int:notif_id>/read/', views.mark_notification_read, name='mark_notification_read'),
+    path('notifications/read-all/', views.mark_all_notifications_read, name='mark_all_notifications_read'),
+    path('hr/login/', views.hr_login, name='hr_login'),
+    path('hr/dashboard/', views.hr_dashboard, name='hr_dashboard'),
+    path('hr/employees/', views.hr_employees, name='hr_employees'),
+    path('hr/employees/add/', views.hr_add_employee, name='hr_add_employee'),
+    path('hr/employees/<str:employee_id>/', views.hr_employee_detail, name='hr_employee_detail'),
+    path('hr/employees/<str:employee_id>/edit/', views.hr_edit_employee, name='hr_edit_employee'),
+    path('hr/employees/<str:employee_id>/toggle-status/', views.hr_toggle_employee_status, name='hr_toggle_employee_status'),
+    path('hr/employees/<str:employee_id>/delete/', views.hr_delete_employee, name='hr_delete_employee'),
+    path('hr/leaves/', views.hr_leaves, name='hr_leaves'),
+    path('hr/holidays/', views.hr_holidays, name='hr_holidays'),
+    path('hr/reports/', views.hr_reports, name='hr_reports'),
+    path('hr/settings/', views.hr_settings, name='hr_settings'),
+    path('hr/leave/<int:leave_id>/<str:action>/',views.update_leave_status,name='update_leave_status'),
+]

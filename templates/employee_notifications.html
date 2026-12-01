@@ -1,0 +1,335 @@
+{% extends 'base.html' %}
+
+{% block title %}Notifications{% endblock %}
+
+{% block extra_css %}
+<style>
+/* ─── Notifications Page ───────────────────────────────────────────────────── */
+.notif-container {
+    width: 94%;
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 28px 0 56px;
+}
+
+.notif-page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+}
+
+.notif-page-header-left {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.notif-page-header a.back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    color: #64748b;
+    text-decoration: none;
+    padding: 6px 10px;
+    border-radius: 7px;
+    transition: background .15s;
+}
+.notif-page-header a.back-link:hover { background: #f1f5f9; color: #0f172a; }
+
+.notif-page-title {
+    font-size: 22px;
+    font-weight: 800;
+    color: #0f172a;
+    letter-spacing: -.02em;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.notif-badge {
+    background: #2563eb;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    border-radius: 20px;
+    padding: 2px 9px;
+    min-width: 24px;
+    text-align: center;
+}
+
+.btn-mark-all {
+    background: #fff;
+    border: 1px solid #cbd5e1;
+    color: #334155;
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    transition: all .15s;
+}
+.btn-mark-all:hover { background: #f1f5f9; border-color: #94a3b8; }
+.btn-mark-all:disabled { opacity: .5; cursor: not-allowed; }
+
+/* ─── Notification List Card ───────────────────────────────────────────────── */
+.notif-card {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px -2px rgba(15,23,42,.04);
+}
+
+.notif-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 16px 20px;
+    border-bottom: 1px solid #f1f5f9;
+    transition: background .15s;
+    position: relative;
+}
+.notif-item:last-child { border-bottom: none; }
+.notif-item.unread { background: #f8faff; }
+.notif-item:hover  { background: #f1f5f9; }
+
+/* Unread indicator dot */
+.notif-unread-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #2563eb;
+    flex-shrink: 0;
+    margin-top: 6px;
+}
+.notif-read-dot {
+    width: 8px;
+    height: 8px;
+    border-shrink: 0;
+    flex-shrink: 0;
+}
+
+/* Type icon */
+.notif-type-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.notif-approved  { background: #ecfdf5; color: #059669; }
+.notif-rejected  { background: #fef2f2; color: #dc2626; }
+.notif-cancelled { background: #fffbeb; color: #d97706; }
+.notif-hr        { background: #eff6ff; color: #2563eb; }
+.notif-general   { background: #f8fafc; color: #64748b; }
+
+.notif-content { flex: 1; min-width: 0; }
+
+.notif-message {
+    font-size: 14px;
+    color: #0f172a;
+    line-height: 1.5;
+    margin: 0 0 4px;
+    font-weight: 500;
+}
+.notif-item.read .notif-message { color: #64748b; font-weight: 400; }
+
+.notif-time {
+    font-size: 11.5px;
+    color: #94a3b8;
+}
+
+.notif-actions { flex-shrink: 0; }
+
+.btn-mark-read {
+    background: none;
+    border: 1px solid #e2e8f0;
+    color: #64748b;
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 5px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all .15s;
+    white-space: nowrap;
+}
+.btn-mark-read:hover { background: #eff6ff; border-color: #bfdbfe; color: #2563eb; }
+
+/* Empty state */
+.notif-empty {
+    text-align: center;
+    padding: 56px 24px;
+    color: #94a3b8;
+}
+.notif-empty i { margin-bottom: 12px; }
+.notif-empty p { font-size: 14px; margin: 0; }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="notif-container">
+
+    <!-- Header -->
+    <div class="notif-page-header">
+        <div class="notif-page-header-left">
+            <a href="{% url 'portal' employee.Employee_ID %}" class="back-link">
+                <i data-lucide="arrow-left" style="width:16px;height:16px;"></i> Back
+            </a>
+            <h1 class="notif-page-title">
+                <i data-lucide="bell" style="width:22px;height:22px;"></i>
+                Notifications
+                {% if unread_count > 0 %}
+                    <span class="notif-badge" id="pageUnreadBadge">{{ unread_count }}</span>
+                {% endif %}
+            </h1>
+        </div>
+
+        {% if notifications %}
+        <button class="btn-mark-all" id="markAllBtn"
+                {% if unread_count == 0 %}disabled{% endif %}
+                onclick="markAllRead()">
+            <i data-lucide="check-check" style="width:14px;height:14px;"></i>
+            Mark all as read
+        </button>
+        {% endif %}
+    </div>
+
+    <!-- Notification list -->
+    <div class="notif-card">
+        {% if notifications %}
+            {% for notif in notifications %}
+            <div class="notif-item {% if not notif.is_read %}unread{% else %}read{% endif %}"
+                 id="notif-{{ notif.id }}">
+
+                <!-- Unread dot -->
+                {% if not notif.is_read %}
+                    <div class="notif-unread-dot"></div>
+                {% else %}
+                    <div class="notif-read-dot"></div>
+                {% endif %}
+
+                <!-- Type icon -->
+                <div class="notif-type-icon
+                    {% if notif.notif_type == 'leave_approved' %}notif-approved
+                    {% elif notif.notif_type == 'leave_rejected' %}notif-rejected
+                    {% elif notif.notif_type == 'leave_cancelled' %}notif-cancelled
+                    {% elif notif.notif_type == 'hr_update' %}notif-hr
+                    {% else %}notif-general{% endif %}">
+                    {% if notif.notif_type == 'leave_approved' %}
+                        <i data-lucide="check-circle-2" style="width:18px;height:18px;"></i>
+                    {% elif notif.notif_type == 'leave_rejected' %}
+                        <i data-lucide="x-circle" style="width:18px;height:18px;"></i>
+                    {% elif notif.notif_type == 'leave_cancelled' %}
+                        <i data-lucide="calendar-x" style="width:18px;height:18px;"></i>
+                    {% elif notif.notif_type == 'hr_update' %}
+                        <i data-lucide="megaphone" style="width:18px;height:18px;"></i>
+                    {% else %}
+                        <i data-lucide="bell" style="width:18px;height:18px;"></i>
+                    {% endif %}
+                </div>
+
+                <!-- Message & time -->
+                <div class="notif-content">
+                    <p class="notif-message">{{ notif.message }}</p>
+                    <span class="notif-time">{{ notif.created_at|date:"d M Y, H:i" }}</span>
+                </div>
+
+                <!-- Mark read button (only for unread) -->
+                {% if not notif.is_read %}
+                <div class="notif-actions">
+                    <button class="btn-mark-read"
+                            onclick="markRead({{ notif.id }}, this)">
+                        Mark read
+                    </button>
+                </div>
+                {% endif %}
+            </div>
+            {% endfor %}
+        {% else %}
+            <div class="notif-empty">
+                <i data-lucide="bell-off" style="width:40px;height:40px;display:block;margin:0 auto 12px;color:#cbd5e1;"></i>
+                <p>You have no notifications yet.</p>
+            </div>
+        {% endif %}
+    </div>
+
+</div>
+
+<script>
+const CSRF = '{{ csrf_token }}';
+
+async function markRead(notifId, btn) {
+    btn.disabled = true;
+    try {
+        const res  = await fetch(`/notifications/${notifId}/read/`, {
+            method:  'POST',
+            headers: { 'X-CSRFToken': CSRF, 'Content-Type': 'application/json' },
+        });
+        const data = await res.json();
+        if (data.status === 'ok') {
+            const item = document.getElementById(`notif-${notifId}`);
+            item.classList.remove('unread');
+            item.classList.add('read');
+            // swap unread dot to plain dot
+            const dot = item.querySelector('.notif-unread-dot');
+            if (dot) { dot.className = 'notif-read-dot'; }
+            // hide the mark-read button
+            btn.closest('.notif-actions').remove();
+            // update badge counts
+            updateBadge(data.unread_count);
+        }
+    } catch (e) { btn.disabled = false; }
+}
+
+async function markAllRead() {
+    const btn = document.getElementById('markAllBtn');
+    btn.disabled = true;
+    try {
+        const res  = await fetch('/notifications/read-all/', {
+            method:  'POST',
+            headers: { 'X-CSRFToken': CSRF, 'Content-Type': 'application/json' },
+        });
+        const data = await res.json();
+        if (data.status === 'ok') {
+            document.querySelectorAll('.notif-item.unread').forEach(item => {
+                item.classList.remove('unread');
+                item.classList.add('read');
+                const dot = item.querySelector('.notif-unread-dot');
+                if (dot) dot.className = 'notif-read-dot';
+                const acts = item.querySelector('.notif-actions');
+                if (acts) acts.remove();
+            });
+            updateBadge(0);
+        }
+    } catch (e) { btn.disabled = false; }
+}
+
+function updateBadge(count) {
+    const pageBadge = document.getElementById('pageUnreadBadge');
+    if (pageBadge) {
+        if (count > 0) { pageBadge.textContent = count; }
+        else { pageBadge.remove(); }
+    }
+    const btn = document.getElementById('markAllBtn');
+    if (btn && count === 0) btn.disabled = true;
+
+    // Also update the navbar bell badge (if present on base.html)
+    const navBadge = document.getElementById('navNotifBadge');
+    if (navBadge) {
+        if (count > 0) { navBadge.textContent = count; navBadge.style.display = ''; }
+        else { navBadge.style.display = 'none'; }
+    }
+}
+</script>
+{% endblock %}

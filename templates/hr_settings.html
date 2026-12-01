@@ -1,0 +1,491 @@
+{% extends 'hr_base.html' %}
+
+{% block title %}HR & System Settings - TechNova HR{% endblock %}
+
+{% block extra_css %}
+<style>
+    .settings-header {
+        margin-bottom: 24px;
+    }
+    .settings-header h1 {
+        font-size: 24px;
+        font-weight: 800;
+        color: #0f172a;
+        margin-bottom: 4px;
+        letter-spacing: -0.02em;
+    }
+    .settings-header p {
+        font-size: 13.5px;
+        color: #64748b;
+    }
+
+    .settings-layout {
+        display: grid;
+        grid-template-columns: 280px 1fr;
+        gap: 24px;
+        align-items: start;
+    }
+
+    @media (max-width: 900px) {
+        .settings-layout {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    /* Side Nav Card */
+    .settings-nav-card {
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
+        padding: 16px;
+        box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+        margin-bottom: 20px;
+    }
+    .settings-nav-title {
+        font-size: 11px;
+        font-weight: 700;
+        text-transform: uppercase;
+        color: #94a3b8;
+        letter-spacing: 0.05em;
+        margin-bottom: 12px;
+        padding-left: 8px;
+    }
+    .settings-nav-list {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+    }
+    .settings-nav-btn {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 10px 14px;
+        font-size: 13.5px;
+        font-weight: 600;
+        color: #475569;
+        text-decoration: none;
+        border-radius: 8px;
+        transition: all 0.2s;
+    }
+    .settings-nav-btn:hover {
+        background: #f1f5f9;
+        color: #0f172a;
+    }
+    .settings-nav-btn.active {
+        background: #eff6ff;
+        color: #2563eb;
+    }
+
+    .settings-info-card {
+        background: linear-gradient(135deg, #2563eb, #4f46e5);
+        color: #ffffff;
+        border-radius: 12px;
+        padding: 20px;
+        box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+    }
+    .settings-info-card h4 {
+        font-size: 14px;
+        font-weight: 700;
+        margin-bottom: 6px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+    .settings-info-card p {
+        font-size: 12.5px;
+        line-height: 1.5;
+        color: #e0e7ff;
+        margin-bottom: 12px;
+    }
+    .settings-info-meta {
+        font-size: 11.5px;
+        color: #bfdbfe;
+        border-top: 1px solid rgba(255,255,255,0.2);
+        padding-top: 10px;
+    }
+
+    /* Main Section Cards */
+    .settings-section-card {
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
+        padding: 24px;
+        box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+        margin-bottom: 24px;
+    }
+    .section-card-header {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        margin-bottom: 18px;
+        padding-bottom: 14px;
+        border-bottom: 1px solid #f1f5f9;
+    }
+    .section-title-wrap h2 {
+        font-size: 16px;
+        font-weight: 700;
+        color: #0f172a;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 4px;
+    }
+    .section-title-wrap p {
+        font-size: 13px;
+        color: #64748b;
+    }
+
+    /* Form Fields */
+    .form-row-3 {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+        margin-bottom: 16px;
+    }
+    .form-row-2 {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px;
+        margin-bottom: 16px;
+    }
+    @media (max-width: 650px) {
+        .form-row-3, .form-row-2 {
+            grid-template-columns: 1fr;
+        }
+    }
+    .form-group {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        margin-bottom: 16px;
+    }
+    .form-label {
+        font-size: 12.5px;
+        font-weight: 600;
+        color: #334155;
+    }
+    .form-input {
+        width: 100%;
+        padding: 9px 12px;
+        font-size: 13.5px;
+        border: 1px solid #cbd5e1;
+        border-radius: 8px;
+        color: #0f172a;
+        background-color: #ffffff;
+        outline: none;
+        transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .form-input:focus {
+        border-color: #2563eb;
+        box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+    }
+
+    /* Toggle / Checkbox styling */
+    .toggle-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 12px 14px;
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        border-radius: 10px;
+        cursor: pointer;
+        margin-bottom: 10px;
+        transition: background-color 0.2s;
+    }
+    .toggle-item:hover {
+        background: #f1f5f9;
+    }
+    .toggle-checkbox {
+        width: 17px;
+        height: 17px;
+        margin-top: 2px;
+        accent-color: #2563eb;
+        cursor: pointer;
+    }
+    .toggle-text-title {
+        font-size: 13px;
+        font-weight: 600;
+        color: #0f172a;
+        margin-bottom: 2px;
+    }
+    .toggle-text-sub {
+        font-size: 12px;
+        color: #64748b;
+    }
+
+    /* Buttons */
+    .card-footer-action {
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+        gap: 12px;
+        padding-top: 16px;
+        border-top: 1px solid #f1f5f9;
+        margin-top: 8px;
+    }
+    .btn-save-primary {
+        background: #2563eb;
+        color: #ffffff;
+        font-size: 13px;
+        font-weight: 600;
+        padding: 9px 18px;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        transition: background-color 0.2s;
+    }
+    .btn-save-primary:hover {
+        background: #1d4ed8;
+    }
+    .btn-save-dark {
+        background: #0f172a;
+        color: #ffffff;
+        font-size: 13px;
+        font-weight: 600;
+        padding: 9px 18px;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        transition: background-color 0.2s;
+    }
+    .btn-save-dark:hover {
+        background: #1e293b;
+    }
+
+    /* Account Details Table */
+    .admin-account-meta {
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        border-radius: 8px;
+        padding: 14px 18px;
+        margin-bottom: 20px;
+    }
+    .meta-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 6px 0;
+        font-size: 13px;
+        border-bottom: 1px solid #f1f5f9;
+    }
+    .meta-row:last-child {
+        border-bottom: none;
+    }
+    .meta-key {
+        color: #64748b;
+    }
+    .meta-val {
+        font-weight: 600;
+        color: #0f172a;
+    }
+    .meta-badge {
+        background: #ecfdf5;
+        color: #059669;
+        font-size: 11px;
+        font-weight: 700;
+        padding: 2px 8px;
+        border-radius: 4px;
+    }
+</style>
+{% endblock %}
+
+{% block hr_content %}
+<div class="settings-header">
+    <h1>HR &amp; System Settings</h1>
+    <p>Manage leave quota policies, probation thresholds, notification preferences, and admin credentials.</p>
+</div>
+
+<div class="settings-layout">
+    <!-- Left Navigation -->
+    <div>
+        <div class="settings-nav-card">
+            <div class="settings-nav-title">Quick Jump</div>
+            <div class="settings-nav-list">
+                <a href="#general" class="settings-nav-btn active">
+                    <i data-lucide="sliders" style="width: 17px; height: 17px;"></i>
+                    <span>Leave &amp; Quotas</span>
+                </a>
+                <a href="#notifications" class="settings-nav-btn">
+                    <i data-lucide="bell" style="width: 17px; height: 17px;"></i>
+                    <span>Notifications</span>
+                </a>
+                <a href="#security" class="settings-nav-btn">
+                    <i data-lucide="shield-check" style="width: 17px; height: 17px;"></i>
+                    <span>Admin Security</span>
+                </a>
+            </div>
+        </div>
+
+        <div class="settings-info-card">
+            <h4>
+                <i data-lucide="info" style="width: 18px; height: 18px;"></i>
+                Policy Automation
+            </h4>
+            <p>
+                Default leave allocations and probation thresholds are automatically assigned whenever a new employee profile is added.
+            </p>
+            <div class="settings-info-meta">
+                Last modified: <strong>{{ settings.updated_at|date:"M d, Y H:i" }}</strong>
+            </div>
+        </div>
+    </div>
+
+    <!-- Right Settings Panes -->
+    <div>
+        <!-- 1. Leave & Quota Policies -->
+        <div id="general" class="settings-section-card">
+            <div class="section-card-header">
+                <div class="section-title-wrap">
+                    <h2>
+                        <i data-lucide="calendar" style="width: 18px; height: 18px; color: #2563eb;"></i>
+                        Annual Leave Quota Defaults
+                    </h2>
+                    <p>Initial allowances applied to new employees created in the TechNova directory.</p>
+                </div>
+            </div>
+
+            <form method="POST" action="{% url 'hr_settings' %}">
+                {% csrf_token %}
+                <input type="hidden" name="action" value="save_policies">
+
+                <div class="form-row-3">
+                    <div class="form-group">
+                        <label class="form-label">Default Casual Leave (Days/Yr)</label>
+                        <input type="number" name="default_casual_leave" value="{{ settings.default_casual_leave }}" min="0" max="60" required class="form-input">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Default Annual Leave (Days/Yr)</label>
+                        <input type="number" name="default_annual_leave" value="{{ settings.default_annual_leave }}" min="0" max="90" required class="form-input">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Probation Period (Months)</label>
+                        <input type="number" name="probation_period_months" value="{{ settings.probation_period_months }}" min="0" max="24" required class="form-input">
+                    </div>
+                </div>
+
+                <label class="toggle-item">
+                    <input type="checkbox" name="allow_self_cancellation" {% if settings.allow_self_cancellation %}checked{% endif %} class="toggle-checkbox">
+                    <div>
+                        <div class="toggle-text-title">Allow Self-Cancellation for Pending Leave</div>
+                        <div class="toggle-text-sub">Permit employees to withdraw their own leave applications from their desk while status is 'Pending'.</div>
+                    </div>
+                </label>
+
+                <div class="card-footer-action">
+                    <button type="submit" class="btn-save-primary">
+                        <i data-lucide="check" style="width: 16px; height: 16px;"></i>
+                        Save Leave Policies
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- 2. Notification Preferences -->
+        <div id="notifications" class="settings-section-card">
+            <div class="section-card-header">
+                <div class="section-title-wrap">
+                    <h2>
+                        <i data-lucide="bell" style="width: 18px; height: 18px; color: #2563eb;"></i>
+                        Notification Triggers
+                    </h2>
+                    <p>Configure which employee actions trigger alerts in the HR top bar.</p>
+                </div>
+            </div>
+
+            <form method="POST" action="{% url 'hr_settings' %}">
+                {% csrf_token %}
+                <input type="hidden" name="action" value="save_notifications">
+
+                <label class="toggle-item">
+                    <input type="checkbox" name="notify_leave_submission" {% if settings.notify_leave_submission %}checked{% endif %} class="toggle-checkbox">
+                    <div>
+                        <div class="toggle-text-title">New Leave Application Submitted</div>
+                        <div class="toggle-text-sub">Alert HR dashboard topbar badge whenever an employee submits a leave request.</div>
+                    </div>
+                </label>
+
+                <label class="toggle-item">
+                    <input type="checkbox" name="notify_leave_cancellation" {% if settings.notify_leave_cancellation %}checked{% endif %} class="toggle-checkbox">
+                    <div>
+                        <div class="toggle-text-title">Leave Cancellation Notice</div>
+                        <div class="toggle-text-sub">Notify HR when an employee withdraws their pending leave application.</div>
+                    </div>
+                </label>
+
+                <div class="card-footer-action">
+                    <button type="submit" class="btn-save-primary">
+                        <i data-lucide="check" style="width: 16px; height: 16px;"></i>
+                        Save Notification Preferences
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- 3. Security & Admin Password -->
+        <div id="security" class="settings-section-card">
+            <div class="section-card-header">
+                <div class="section-title-wrap">
+                    <h2>
+                        <i data-lucide="lock" style="width: 18px; height: 18px; color: #2563eb;"></i>
+                        Admin Account &amp; Password
+                    </h2>
+                    <p>Manage credentials for the active HR administrative session.</p>
+                </div>
+            </div>
+
+            <div class="admin-account-meta">
+                <div class="meta-row">
+                    <span class="meta-key">Logged in Admin</span>
+                    <span class="meta-val">{{ request.user.username|default:"admin" }}</span>
+                </div>
+                <div class="meta-row">
+                    <span class="meta-key">Role Clearance</span>
+                    <span class="meta-badge">Full Superuser / HR Lead</span>
+                </div>
+                <div class="meta-row">
+                    <span class="meta-key">Session Mode</span>
+                    <span class="meta-val">Authenticated Enterprise Session</span>
+                </div>
+            </div>
+
+            <form method="POST" action="{% url 'hr_settings' %}">
+                {% csrf_token %}
+                <input type="hidden" name="action" value="update_password">
+
+                <div class="form-group">
+                    <label class="form-label">Current Admin Password</label>
+                    <input type="password" name="current_password" required placeholder="Enter current admin password" class="form-input">
+                </div>
+
+                <div class="form-row-2">
+                    <div class="form-group">
+                        <label class="form-label">New Password</label>
+                        <input type="password" name="new_password" required minlength="6" placeholder="Min. 6 characters" class="form-input">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Confirm New Password</label>
+                        <input type="password" name="confirm_password" required minlength="6" placeholder="Re-enter new password" class="form-input">
+                    </div>
+                </div>
+
+                <div class="card-footer-action" style="justify-content: space-between;">
+                    <a href="{% url 'hr_dashboard' %}" style="font-size: 13px; color: #2563eb; text-decoration: none; font-weight: 500;">
+                        &larr; Return to Dashboard
+                    </a>
+                    <button type="submit" class="btn-save-dark">
+                        <i data-lucide="key-round" style="width: 16px; height: 16px;"></i>
+                        Update Password
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
