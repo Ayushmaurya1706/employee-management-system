@@ -33,6 +33,9 @@ if not SECRET_KEY:
 DEBUG = os.getenv("DEBUG", "False").lower() == "true"
 
 ALLOWED_HOSTS = [h.strip() for h in os.getenv("ALLOWED_HOSTS", "127.0.0.1,localhost,testserver,[::1]").split(",") if h.strip()]
+CSRF_TRUSTED_ORIGINS = [
+    "https://employee-management-system-cjrn.onrender.com",
+]
 
 # ── Security Headers ──────────────────────────────────────────────────────────
 # Safe for HTTP dev; mandatory for HTTPS production.
