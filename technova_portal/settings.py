@@ -33,6 +33,15 @@ if not SECRET_KEY:
 DEBUG = os.getenv("DEBUG", "False").lower() == "true"
 
 ALLOWED_HOSTS = [h.strip() for h in os.getenv("ALLOWED_HOSTS", "127.0.0.1,localhost,testserver,[::1]").split(",") if h.strip()]
+
+render_host = os.getenv("RENDER_EXTERNAL_HOSTNAME")
+if render_host and render_host not in ALLOWED_HOSTS:
+    ALLOWED_HOSTS.append(render_host)
+
+if os.getenv("RENDER", "").lower() == "true":
+    if ".onrender.com" not in ALLOWED_HOSTS:
+        ALLOWED_HOSTS.append(".onrender.com")
+    CSRF_TRUSTED_ORIGINS = [f"https://{render_host}"] if render_host else ["https://*.onrender.com"]
 CSRF_TRUSTED_ORIGINS = [
     "https://employee-management-system-cjrn.onrender.com",
 ]
