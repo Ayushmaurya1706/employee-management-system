@@ -120,6 +120,14 @@ def employee_login(request):
 
         username = request.POST.get("username", "").strip()
         password = request.POST.get("password", "")
+        print("ENTERED USERNAME:", repr(username))
+
+        emp = Employee.objects.filter(Username=username).first()
+
+        print("EMPLOYEE FOUND:", bool(emp))
+
+        if emp:
+            print("DATABASE USERNAME:", repr(emp.Username))
 
         try:
             employee = Employee.objects.get(Username=username)
