@@ -123,13 +123,10 @@ def employee_login(request):
         print("ENTERED USERNAME:", repr(username))
 
         try:
-            with connection.cursor() as cursor:
-                cursor.execute("SELECT current_database(), current_schema()")
-                print("DJANGO DATABASE:", cursor.fetchone())
-
+            print("DJANGO DATABASE ENGINE:", connection.vendor)
+            print("DJANGO DATABASE NAME:", connection.settings_dict["NAME"])
             print("EMPLOYEE TABLE:", Employee._meta.db_table)
             print("TOTAL EMPLOYEES:", Employee.objects.count())
-
         except Exception as e:
             print("DATABASE DEBUG ERROR:", repr(e))
             raise
