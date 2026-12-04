@@ -12,7 +12,7 @@ from django.contrib import messages
 from django.db.models import Q
 from django.core.cache import cache
 from django.http import HttpResponseForbidden
-
+from django.db import connection
 
 def home_view(request):
     """Company Landing Page"""
@@ -121,6 +121,12 @@ def employee_login(request):
         username = request.POST.get("username", "").strip()
         password = request.POST.get("password", "")
         print("ENTERED USERNAME:", repr(username))
+        with connection.cursor() as cursor:
+            cursor.execute("SELECT current_database(), current_schema()")
+            print("DJANGO DATABASE:", cursor.fetchone())
+
+        print("EMPLOYEE TABLE:", Employee._meta.db_table)
+        print("TOTAL EMPLOYEES:", Employee.objects.count())
 
         emp = Employee.objects.filter(Username=username).first()
 
