@@ -121,12 +121,18 @@ def employee_login(request):
         username = request.POST.get("username", "").strip()
         password = request.POST.get("password", "")
         print("ENTERED USERNAME:", repr(username))
-        with connection.cursor() as cursor:
-            cursor.execute("SELECT current_database(), current_schema()")
-            print("DJANGO DATABASE:", cursor.fetchone())
 
-        print("EMPLOYEE TABLE:", Employee._meta.db_table)
-        print("TOTAL EMPLOYEES:", Employee.objects.count())
+        try:
+            with connection.cursor() as cursor:
+                cursor.execute("SELECT current_database(), current_schema()")
+                print("DJANGO DATABASE:", cursor.fetchone())
+
+            print("EMPLOYEE TABLE:", Employee._meta.db_table)
+            print("TOTAL EMPLOYEES:", Employee.objects.count())
+
+        except Exception as e:
+            print("DATABASE DEBUG ERROR:", repr(e))
+            raise
 
         emp = Employee.objects.filter(Username=username).first()
 
@@ -147,9 +153,7 @@ def employee_login(request):
                 employee.Password = make_password(password)
                 employee.save()
                 is_valid = True
-            print("PASSWORD MATCH:", is_valid)
-            print("EMPLOYEE STATUS:", employee.Status)
-            print("EMPLOYEE ID:", employee.Employee_ID)
+                
             if not is_valid:
                 cache.set(cache_key, attempts + 1, 300)
                 return render(
